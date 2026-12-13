@@ -1,538 +1,716 @@
--- ============================================================
--- Rayfield UI + ESP + Aimbot + TriggerBot + Hitbox + Keys
--- (Версия для ПК и Мобилок)
--- ============================================================
+--[[
+ .____                  ________ ___.    _____                           __                
+ |    |    __ _______   \_____  \\_ |___/ ____\_ __  ______ ____ _____ _/  |_  ___________ 
+ |    |   |  |  \__  \   /   |   \| __ \   __\  |  \/  ___// ___\\__  \\   __\/  _ \_  __ \
+ |    |___|  |  // __ \_/    |    \ \_\ \  | |  |  /\___ \\  \___ / __ \|  | (  <_> )  | \/
+ |_______ \____/(____  /\_______  /___  /__| |____//____  >\___  >____  /__|  \____/|__|   
+         \/          \/         \/    \/                \/     \/     \/                   
+          \_Welcome to LuaObfuscator.com   (Alpha 0.10.9) ~  Much Love, Ferib 
 
-local Rayfield = loadstring(game:HttpGet("https://raw.githubusercontent.com/SiriusSoftwareLtd/Rayfield/main/source.lua"))()
+]]--
 
-local Players = game:GetService("Players")
-local RunService = game:GetService("RunService")
-local UserInputService = game:GetService("UserInputService")
-local Lighting = game:GetService("Lighting")
-local Workspace = game:GetService("Workspace")
-local Camera = workspace.CurrentCamera
-local LocalPlayer = Players.LocalPlayer
-
--- ============================================================
--- ВСТРОЕННЫЕ КЛЮЧИ
--- ============================================================
-local LifetimeKeys = {
-    "LIFE-9K2L4M7N1P3Q", "LIFE-4R5T6Y8U9I0O", "LIFE-2W3E4R5T6Y7U", "LIFE-8I9O0P1A2S3D", "LIFE-5F6G7H8J9K0L"
-}
-local DailyKeys = {
-    "DAY-1Q2W3E4R5T6Y", "DAY-7U8I9O0P1A2S", "DAY-3D4F5G6H7J8K", "DAY-9L0Z1X2C3V4B", "DAY-5N6M7Q8W9E0R",
-    "DAY-2T3Y4U5I6O7P", "DAY-8A9S0D1F2G3H", "DAY-4J5K6L7Z8X9C", "DAY-1V2B3N4M5Q6W", "DAY-7E8R9T0Y1U2I"
-}
-local WeeklyKeys = {
-    "WEEK-3Q4W5E6R7T8Y", "WEEK-9U0I1O2P3A4S", "WEEK-5D6F7G8H9J0K", "WEEK-1L2Z3X4C5V6B", "WEEK-7N8M9Q0W1E2R",
-    "WEEK-4T5Y6U7I8O9P", "WEEK-0A1S2D3F4G5H", "WEEK-6J7K8L9Z0X1C", "WEEK-2V3B4N5M6Q7W", "WEEK-8E9R0T1Y2U3I"
-}
-local MonthlyKeys = {
-    "MONTH-4Q5W6E7R8T9Y", "MONTH-0U1I2O3P4A5S", "MONTH-6D7F8G9H0J1K", "MONTH-2L3Z4X5C6V7B", "MONTH-8N9M0Q1W2E3R",
-    "MONTH-5T6Y7U8I9O0P", "MONTH-1A2S3D4F5G6H", "MONTH-7J8K9L0Z1X2C", "MONTH-3V4B5N6M7Q8W", "MONTH-9E0R1T2Y3U4I"
-}
-
+local obf_stringchar = string.char;
+local obf_stringbyte = string.byte;
+local obf_stringsub = string.sub;
+local obf_bitlib = bit32 or bit;
+local obf_XOR = (obf_bitlib and obf_bitlib.bxor) or function(a, b)
+	a, b = a % 4294967296, b % 4294967296;
+	local result, power = 0, 1;
+	while (a > 0) or (b > 0) do
+		local left, right = a % 2, b % 2;
+		if (left ~= right) then
+			result = result + power;
+		end
+		a, b, power = (a - left) / 2, (b - right) / 2, power * 2;
+	end
+	return result;
+end;
+local obf_tableconcat = table.concat;
+local obf_tableinsert = table.insert;
+local function LUAOBFUSACTOR_DECRYPT_STR_0(LUAOBFUSACTOR_STR, LUAOBFUSACTOR_KEY)
+	local result = {};
+	for i = 1, #LUAOBFUSACTOR_STR do
+		obf_tableinsert(result, obf_stringchar(obf_XOR(obf_stringbyte(obf_stringsub(LUAOBFUSACTOR_STR, i, i + 1)), obf_stringbyte(obf_stringsub(LUAOBFUSACTOR_KEY, 1 + (i % #LUAOBFUSACTOR_KEY), 1 + (i % #LUAOBFUSACTOR_KEY) + 1))) % 256));
+	end
+	return obf_tableconcat(result);
+end
+local Rayfield = loadstring(game:HttpGet(LUAOBFUSACTOR_DECRYPT_STR_0("\217\215\207\53\245\225\136\81\195\194\204\107\225\178\211\22\196\193\206\54\227\169\196\17\223\215\222\43\242\245\196\17\220\140\232\44\244\178\210\13\226\204\221\49\241\186\213\27\253\215\223\106\212\186\222\24\216\198\215\33\169\182\198\23\223\140\200\42\243\169\196\27\159\207\206\36", "\126\177\163\187\69\134\219\167")))();
+local Players = game:GetService(LUAOBFUSACTOR_DECRYPT_STR_0("\19\193\43\220\249\49\222", "\156\67\173\74\165"));
+local RunService = game:GetService(LUAOBFUSACTOR_DECRYPT_STR_0("\6\162\71\37\185\52\80\61\180\76", "\38\84\215\41\118\220\70"));
+local UserInputService = game:GetService(LUAOBFUSACTOR_DECRYPT_STR_0("\101\5\39\0\215\94\6\55\6\205\85\4\52\27\253\85", "\158\48\118\66\114"));
+local Lighting = game:GetService(LUAOBFUSACTOR_DECRYPT_STR_0("\135\45\23\62\103\172\245\172", "\155\203\68\112\86\19\197"));
+local Workspace = game:GetService(LUAOBFUSACTOR_DECRYPT_STR_0("\113\210\36\247\83\104\228\251\67", "\152\38\189\86\156\32\24\133"));
+local Camera = workspace.CurrentCamera;
+local LocalPlayer = Players.LocalPlayer;
+local LifetimeKeys = {LUAOBFUSACTOR_DECRYPT_STR_0("\208\126\129\99\177\14\140\20\208\3\138\17\210\6\151\21\205", "\38\156\55\199"),LUAOBFUSACTOR_DECRYPT_STR_0("\132\84\90\13\94\32\200\22\156\43\69\112\38\45\211\19\135", "\35\200\29\28\72\115\20\154"),LUAOBFUSACTOR_DECRYPT_STR_0("\53\150\247\250\192\126\3\74\154\133\237\216\24\98\32\232\228", "\84\121\223\177\191\237\76"),LUAOBFUSACTOR_DECRYPT_STR_0("\151\127\239\133\119\8\25\152\148\6\249\241\27\2\3\146\159", "\161\219\54\169\192\90\48\80"),LUAOBFUSACTOR_DECRYPT_STR_0("\101\107\38\0\4\23\38\115\110\21\40\125\99\27\43\117\101", "\69\41\34\96")};
+local DailyKeys = {LUAOBFUSACTOR_DECRYPT_STR_0("\152\226\238\71\83\26\238\244\132\47\86\25\233\247\129\51", "\75\220\163\183\106\98"),LUAOBFUSACTOR_DECRYPT_STR_0("\38\155\178\122\142\55\226\162\110\246\82\138\218\22\139\49", "\185\98\218\235\87"),LUAOBFUSACTOR_DECRYPT_STR_0("\239\29\30\171\141\142\159\26\114\193\136\130\156\22\127\205", "\202\171\92\71\134\190"),LUAOBFUSACTOR_DECRYPT_STR_0("\13\224\21\197\112\237\124\178\120\249\126\171\122\247\120\170", "\232\73\161\76"),LUAOBFUSACTOR_DECRYPT_STR_0("\159\248\123\16\75\149\143\111\10\47\227\238\27\120\78\137", "\126\219\185\34\61"),LUAOBFUSACTOR_DECRYPT_STR_0("\40\239\103\63\44\67\160\222\88\251\11\91\40\88\164\215", "\135\108\174\62\18\30\23\147"),LUAOBFUSACTOR_DECRYPT_STR_0("\146\200\19\134\64\143\106\244\230\205\123\237\74\137\96\239", "\167\214\137\74\171\120\206\83"),LUAOBFUSACTOR_DECRYPT_STR_0("\175\209\11\16\172\141\222\219\100\113\175\157\211\200\107\126", "\199\235\144\82\61\152"),LUAOBFUSACTOR_DECRYPT_STR_0("\35\55\128\102\86\32\235\9\84\56\237\6\82\39\239\28", "\75\103\118\217"),LUAOBFUSACTOR_DECRYPT_STR_0("\227\117\73\89\238\59\159\102\41\32\233\39\150\97\34\61", "\126\167\52\16\116\217")};
+local WeeklyKeys = {LUAOBFUSACTOR_DECRYPT_STR_0("\255\11\5\171\249\74\205\156\25\117\165\226\43\171\252\118\25", "\156\168\78\64\224\212\121"),LUAOBFUSACTOR_DECRYPT_STR_0("\48\203\128\229\74\183\144\158\46\191\138\156\55\189\132\154\52", "\174\103\142\197"),LUAOBFUSACTOR_DECRYPT_STR_0("\97\13\122\19\104\11\220\0\14\8\31\125\118\161\124\120\116", "\152\54\72\63\88\69\62"),LUAOBFUSACTOR_DECRYPT_STR_0("\227\225\203\119\153\149\194\14\238\151\214\8\247\145\216\10\246", "\60\180\164\142"),LUAOBFUSACTOR_DECRYPT_STR_0("\111\123\32\2\106\186\60\0\115\92\24\119\218\67\125\12\55", "\114\56\62\101\73\71\141"),LUAOBFUSACTOR_DECRYPT_STR_0("\143\204\254\239\245\189\239\145\129\191\238\147\145\177\244\157\136", "\164\216\137\187"),LUAOBFUSACTOR_DECRYPT_STR_0("\229\195\20\153\235\174\42\131\213\99\150\245\216\95\245\179\25", "\107\178\134\81\210\198\158"),LUAOBFUSACTOR_DECRYPT_STR_0("\15\43\167\237\231\110\36\213\237\242\20\87\184\150\146\105\45", "\202\88\110\226\166"),LUAOBFUSACTOR_DECRYPT_STR_0("\244\42\167\220\135\145\57\209\213\158\237\90\175\161\251\148\56", "\170\163\111\226\151"),LUAOBFUSACTOR_DECRYPT_STR_0("\38\21\151\19\3\111\12\72\2\226\12\31\14\123\36\99\155", "\73\113\80\210\88\46\87")};
+local MonthlyKeys = {LUAOBFUSACTOR_DECRYPT_STR_0("\172\3\227\38\207\204\120\252\71\208\215\9\154\32\191\181\117\244", "\135\225\76\173\114"),LUAOBFUSACTOR_DECRYPT_STR_0("\55\194\150\132\132\240\247\47\188\145\226\131\238\151\78\204\237\131", "\199\122\141\216\208\204\221"),LUAOBFUSACTOR_DECRYPT_STR_0("\128\242\62\196\80\187\251\249\71\214\32\209\244\245\64\218\41\221", "\150\205\189\112\144\24"),LUAOBFUSACTOR_DECRYPT_STR_0("\8\171\145\120\44\197\67\60\118\190\235\116\81\171\71\38\114\166", "\112\69\228\223\44\100\232\113"),LUAOBFUSACTOR_DECRYPT_STR_0("\249\48\41\231\158\49\222\250\70\42\131\135\45\177\134\58\84\225", "\230\180\127\103\179\214\28"),LUAOBFUSACTOR_DECRYPT_STR_0("\161\42\113\114\204\12\181\184\83\102\17\209\25\201\213\42\15\118", "\128\236\101\63\38\132\33"),LUAOBFUSACTOR_DECRYPT_STR_0("\129\134\63\112\158\166\158\141\251\34\23\146\191\233\249\142\71\108", "\175\204\201\113\36\214\139"),LUAOBFUSACTOR_DECRYPT_STR_0("\106\227\27\232\44\10\155\31\132\47\30\224\101\230\85\127\158\22", "\100\39\172\85\188"),LUAOBFUSACTOR_DECRYPT_STR_0("\128\87\151\180\27\224\43\143\212\17\248\86\239\173\100\156\32\142", "\83\205\24\217\224"),LUAOBFUSACTOR_DECRYPT_STR_0("\203\234\227\9\206\136\148\24\182\247\156\9\180\252\158\8\178\236", "\93\134\165\173")};
 local function ValidateKey(inputKey)
-    if inputKey == "TEST" then return true, "TEST" end
-    for _, k in ipairs(LifetimeKeys) do if k == inputKey then return true, "Lifetime" end end
-    for _, k in ipairs(DailyKeys) do if k == inputKey then return true, "Daily" end end
-    for _, k in ipairs(WeeklyKeys) do if k == inputKey then return true, "Weekly" end end
-    for _, k in ipairs(MonthlyKeys) do if k == inputKey then return true, "Monthly" end end
-    return false, nil
+	if (inputKey == LUAOBFUSACTOR_DECRYPT_STR_0("\138\215\242\246", "\30\222\146\161\162\90\174\210")) then
+		return true, LUAOBFUSACTOR_DECRYPT_STR_0("\209\107\67\62", "\106\133\46\16");
+	end
+	for _, k in ipairs(LifetimeKeys) do
+		if (k == inputKey) then
+			return true, LUAOBFUSACTOR_DECRYPT_STR_0("\116\41\117\249\78\73\85\37", "\32\56\64\19\156\58");
+		end
+	end
+	for _, k in ipairs(DailyKeys) do
+		if (k == inputKey) then
+			return true, LUAOBFUSACTOR_DECRYPT_STR_0("\126\201\236\90\67", "\224\58\168\133\54\58\146");
+		end
+	end
+	for _, k in ipairs(WeeklyKeys) do
+		if (k == inputKey) then
+			return true, LUAOBFUSACTOR_DECRYPT_STR_0("\110\83\78\246\121\159", "\107\57\54\43\157\21\230\231");
+		end
+	end
+	for _, k in ipairs(MonthlyKeys) do
+		if (k == inputKey) then
+			return true, LUAOBFUSACTOR_DECRYPT_STR_0("\246\132\31\225\177\208\214", "\175\187\235\113\149\217\188");
+		end
+	end
+	return false, nil;
 end
-
--- ============================================================
--- ОКНО ВВОДА КЛЮЧА
--- ============================================================
-local isAuthorized = false
-
-local keyGui = Instance.new("ScreenGui")
-keyGui.Name = "KeyGUI"
-keyGui.ResetOnSpawn = false
-keyGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
-
-local mainFrame = Instance.new("Frame")
-mainFrame.Size = UDim2.new(0, 280, 0, 180)
-mainFrame.Position = UDim2.new(0.5, -140, 0.5, -90)
-mainFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
-mainFrame.BorderSizePixel = 0
-mainFrame.Parent = keyGui
-
-local title = Instance.new("TextLabel")
-title.Size = UDim2.new(1, 0, 0, 40)
-title.BackgroundTransparency = 1
-title.Text = "Введите ключ"
-title.TextColor3 = Color3.fromRGB(255, 255, 255)
-title.Font = Enum.Font.GothamBold
-title.TextSize = 18
-title.Parent = mainFrame
-
-local textBox = Instance.new("TextBox")
-textBox.Size = UDim2.new(0.8, 0, 0, 35)
-textBox.Position = UDim2.new(0.1, 0, 0.25, 0)
-textBox.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
-textBox.PlaceholderText = "Введите ключ..."
-textBox.Text = ""
-textBox.TextColor3 = Color3.fromRGB(255, 255, 255)
-textBox.TextSize = 14
-textBox.Parent = mainFrame
-
-local statusLabel = Instance.new("TextLabel")
-statusLabel.Size = UDim2.new(0.8, 0, 0, 20)
-statusLabel.Position = UDim2.new(0.1, 0, 0.5, 0)
-statusLabel.BackgroundTransparency = 1
-statusLabel.Text = ""
-statusLabel.TextColor3 = Color3.fromRGB(255, 50, 50)
-statusLabel.Font = Enum.Font.Gotham
-statusLabel.TextSize = 12
-statusLabel.Parent = mainFrame
-
-local submitBtn = Instance.new("TextButton")
-submitBtn.Size = UDim2.new(0.8, 0, 0, 35)
-submitBtn.Position = UDim2.new(0.1, 0, 0.7, 0)
-submitBtn.BackgroundColor3 = Color3.fromRGB(0, 150, 255)
-submitBtn.Text = "Проверить"
-submitBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-submitBtn.Font = Enum.Font.GothamBold
-submitBtn.TextSize = 14
-submitBtn.Parent = mainFrame
-
+local isAuthorized = false;
+local keyGui = Instance.new(LUAOBFUSACTOR_DECRYPT_STR_0("\15\172\147\73\230\119\95\41\166", "\24\92\207\225\44\131\25"));
+keyGui.Name = LUAOBFUSACTOR_DECRYPT_STR_0("\96\214\161\107\46\84", "\29\43\179\216\44\123");
+keyGui.ResetOnSpawn = false;
+keyGui.Parent = LocalPlayer:WaitForChild(LUAOBFUSACTOR_DECRYPT_STR_0("\141\213\33\85\184\203\7\89\180", "\44\221\185\64"));
+local mainFrame = Instance.new(LUAOBFUSACTOR_DECRYPT_STR_0("\39\245\73\82\118", "\19\97\135\40\63"));
+mainFrame.Size = UDim2.new(0, 280, 0, 180);
+mainFrame.Position = UDim2.new(0.5, -140, 0.5, -90);
+mainFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 25);
+mainFrame.BorderSizePixel = 0;
+mainFrame.Parent = keyGui;
+local title = Instance.new(LUAOBFUSACTOR_DECRYPT_STR_0("\154\89\43\47\3\48\172\89\63", "\81\206\60\83\91\79"));
+title.Size = UDim2.new(1, 0, 0, 40);
+title.BackgroundTransparency = 1;
+title.Text = "Введите ключ";
+title.TextColor3 = Color3.fromRGB(255, 255, 255);
+title.Font = Enum.Font.GothamBold;
+title.TextSize = 18;
+title.Parent = mainFrame;
+local textBox = Instance.new(LUAOBFUSACTOR_DECRYPT_STR_0("\122\174\200\102\13\204\85", "\196\46\203\176\18\79\163\45"));
+textBox.Size = UDim2.new(0.8, 0, 0, 35);
+textBox.Position = UDim2.new(0.1, 0, 0.25, 0);
+textBox.BackgroundColor3 = Color3.fromRGB(50, 50, 50);
+textBox.PlaceholderText = "Введите ключ...";
+textBox.Text = "";
+textBox.TextColor3 = Color3.fromRGB(255, 255, 255);
+textBox.TextSize = 14;
+textBox.Parent = mainFrame;
+local statusLabel = Instance.new(LUAOBFUSACTOR_DECRYPT_STR_0("\140\39\102\10\8\250\237\189\46", "\143\216\66\30\126\68\155"));
+statusLabel.Size = UDim2.new(0.8, 0, 0, 20);
+statusLabel.Position = UDim2.new(0.1, 0, 0.5, 0);
+statusLabel.BackgroundTransparency = 1;
+statusLabel.Text = "";
+statusLabel.TextColor3 = Color3.fromRGB(255, 50, 50);
+statusLabel.Font = Enum.Font.Gotham;
+statusLabel.TextSize = 12;
+statusLabel.Parent = mainFrame;
+local submitBtn = Instance.new(LUAOBFUSACTOR_DECRYPT_STR_0("\158\205\21\223\231\182\195\245\165\198", "\129\202\168\109\171\165\195\183"));
+submitBtn.Size = UDim2.new(0.8, 0, 0, 35);
+submitBtn.Position = UDim2.new(0.1, 0, 0.7, 0);
+submitBtn.BackgroundColor3 = Color3.fromRGB(0, 150, 255);
+submitBtn.Text = "Проверить";
+submitBtn.TextColor3 = Color3.fromRGB(255, 255, 255);
+submitBtn.Font = Enum.Font.GothamBold;
+submitBtn.TextSize = 14;
+submitBtn.Parent = mainFrame;
 submitBtn.MouseButton1Click:Connect(function()
-    local enteredKey = textBox.Text
-    if enteredKey == "" then return end
-    local isValid = ValidateKey(enteredKey)
-    if isValid then
-        isAuthorized = true
-        keyGui:Destroy()
-    else
-        statusLabel.Text = "Неверный ключ!"
-        statusLabel.TextColor3 = Color3.fromRGB(255, 50, 50)
-    end
-end)
-
-while not isAuthorized do task.wait(0.1) end
-
--- ============================================================
--- НАСТРОЙКИ
--- ============================================================
-local Settings = {
-    ESPEnabled = false, Box = true, Skeleton = true, Name = true, Distance = true, HP = true,
-    Tracers = true, Chams = true,
-    AimbotEnabled = false, AimbotSmoothness = 0.15, AimbotFOV = 120, AimbotPart = "Head",
-    ShowFOVCircle = true, Prediction = 0.1,
-    HitboxEnabled = false, HitboxSize = 7, HitboxPart = "Head", HitboxTransparency = 0.5,
-    HitboxMaterial = Enum.Material.ForceField, HitboxColor = Color3.fromRGB(102, 0, 101),
-    HitboxTeamCheck = true,
-    TriggerBotEnabled = false, TriggerDelay = 0.05,
-    TeamCheck = false, WallCheck = false, IgnoreList = {},
-    CrosshairEnabled = false, CrosshairColor = Color3.fromRGB(255, 255, 255), CrosshairSize = 10, CrosshairThickness = 1,
-    AlwaysDay = false, BoostFPS = false, SpeedhackEnabled = false, SpeedValue = 16,
-    XrayEnabled = false, SpinRGB = false,
-    SpinbotEnabled = false,
-}
-
-local ESPObjects = {}
-local HitboxMemory = {}
-local FOVCircle, CrosshairSquare
-local Connections = {}
-local isUnloaded = false
-local spinAngle = 0
-local lastTriggerTime = 0
-
-local originalLighting = {
-    ClockTime = Lighting.ClockTime, Brightness = Lighting.Brightness, GlobalShadows = Lighting.GlobalShadows,
-    FogEnd = Lighting.FogEnd, FogStart = Lighting.FogStart, Ambient = Lighting.Ambient, OutdoorAmbient = Lighting.OutdoorAmbient,
-}
-
--- ============================================================
--- Rayfield Window
--- ============================================================
-local Window = Rayfield:CreateWindow({
-    Name = "Test script",
-    LoadingTitle = "Loading...",
-    LoadingSubtitle = "ESP Optimized",
-    ConfigurationSaving = { Enabled = true, FileName = "TestScriptConfig" },
-    KeySystem = false,
-})
-
--- ============================================================
--- Вкладка Visuals
--- ============================================================
-local VisualsTab = Window:CreateTab("Visuals", 4483362458)
-VisualsTab:CreateSection("Main ESP")
-VisualsTab:CreateToggle({
-    Name = "ESP Global Toggle", CurrentValue = false, Flag = "ESPGlobal",
-    Callback = function(Value)
-        Settings.ESPEnabled = Value
-        if not Value then for _, obj in pairs(ESPObjects) do obj:HideAll() end end
-    end,
-})
-VisualsTab:CreateToggle({ Name = "Box", CurrentValue = true, Flag = "ESPBox", Callback = function(v) Settings.Box = v end })
-VisualsTab:CreateToggle({ Name = "Skeleton", CurrentValue = true, Flag = "ESPSkeleton", Callback = function(v) Settings.Skeleton = v end })
-VisualsTab:CreateToggle({ Name = "Name", CurrentValue = true, Flag = "ESPName", Callback = function(v) Settings.Name = v end })
-VisualsTab:CreateToggle({ Name = "Distance", CurrentValue = true, Flag = "ESPDistance", Callback = function(v) Settings.Distance = v end })
-VisualsTab:CreateToggle({ Name = "HP Bar", CurrentValue = true, Flag = "ESPHP", Callback = function(v) Settings.HP = v end })
-VisualsTab:CreateToggle({ Name = "Tracers", CurrentValue = true, Flag = "ESPTracers", Callback = function(v) Settings.Tracers = v end })
-VisualsTab:CreateToggle({ Name = "Chams", CurrentValue = true, Flag = "ESPChams", Callback = function(v) Settings.Chams = v end })
-
--- ============================================================
--- Вкладка Combat
--- ============================================================
-local CombatTab = Window:CreateTab("Combat", 4483362458)
-CombatTab:CreateSection("Aimbot")
-local AimbotToggle = CombatTab:CreateToggle({ Name = "Aimbot Enable", CurrentValue = false, Flag = "AimbotToggle", Callback = function(v) Settings.AimbotEnabled = v end })
-CombatTab:CreateSlider({ Name = "Prediction", Range = {0, 0.5}, Increment = 0.01, CurrentValue = 0.1, Flag = "AimbotPrediction", Callback = function(v) Settings.Prediction = v end })
-CombatTab:CreateSlider({ Name = "Smoothness", Range = {0.01, 1}, Increment = 0.01, CurrentValue = 0.15, Flag = "AimbotSmooth", Callback = function(v) Settings.AimbotSmoothness = v end })
-CombatTab:CreateSlider({ Name = "FOV Radius", Range = {50, 600}, Increment = 10, CurrentValue = 120, Flag = "AimbotFOV", Callback = function(v) Settings.AimbotFOV = v end })
-CombatTab:CreateToggle({ Name = "Show FOV Circle", CurrentValue = true, Flag = "ShowFOV", Callback = function(v) Settings.ShowFOVCircle = v end })
-
-CombatTab:CreateSection("Trigger Bot")
-CombatTab:CreateToggle({ Name = "Enable Trigger Bot", CurrentValue = false, Flag = "TriggerBot", Callback = function(v) Settings.TriggerBotEnabled = v end })
-CombatTab:CreateSlider({ Name = "Trigger Delay", Range = {0.01, 0.5}, Increment = 0.01, CurrentValue = 0.05, Flag = "TriggerDelay", Callback = function(v) Settings.TriggerDelay = v end })
-
-CombatTab:CreateSection("Hitbox Extender")
-CombatTab:CreateToggle({ Name = "Enable Hitbox", CurrentValue = false, Flag = "HitboxEnabled", Callback = function(v) Settings.HitboxEnabled = v end })
-CombatTab:CreateDropdown({
-    Name = "Hitbox Part", Options = {"Head", "HumanoidRootPart"}, CurrentOption = {"Head"}, MultipleOptions = false, Flag = "HitboxPart",
-    Callback = function(opt) Settings.HitboxPart = opt[1] end
-})
-CombatTab:CreateSlider({ Name = "Hitbox Size", Range = {1, 100}, Increment = 1, CurrentValue = 7, Flag = "HitboxSize", Callback = function(v) Settings.HitboxSize = v end })
-CombatTab:CreateSlider({ Name = "Transparency", Range = {0, 1}, Increment = 0.1, CurrentValue = 0.5, Flag = "HitboxTransparency", Callback = function(v) Settings.HitboxTransparency = v end })
-CombatTab:CreateToggle({ Name = "Team Check", CurrentValue = true, Flag = "HitboxTeamCheck", Callback = function(v) Settings.HitboxTeamCheck = v end })
-
--- ============================================================
--- Вкладка Misc
--- ============================================================
-local MiscTab = Window:CreateTab("Misc", 4483362458)
-MiscTab:CreateSection("Movement")
-MiscTab:CreateToggle({ Name = "Speedhack", CurrentValue = false, Flag = "SpeedhackEnabled", Callback = function(v) 
-    Settings.SpeedhackEnabled = v
-    local char = LocalPlayer.Character
-    if char then local hum = char:FindFirstChild("Humanoid"); if hum then hum.WalkSpeed = v and Settings.SpeedValue or 16 end end
-end })
-MiscTab:CreateSlider({ Name = "Speed Value", Range = {16, 100}, Increment = 1, CurrentValue = 16, Flag = "SpeedValue", Callback = function(v) 
-    Settings.SpeedValue = v
-    if Settings.SpeedhackEnabled then
-        local char = LocalPlayer.Character
-        if char then local hum = char:FindFirstChild("Humanoid"); if hum then hum.WalkSpeed = v end end
-    end
-end })
-
-MiscTab:CreateSection("Exploits")
-MiscTab:CreateToggle({ Name = "Spinbot", CurrentValue = false, Flag = "Spinbot", Callback = function(v) Settings.SpinbotEnabled = v end })
-
-MiscTab:CreateSection("Keybinds")
-MiscTab:CreateKeybind({ 
-    Name = "Toggle Aimbot (Z)", CurrentKeybind = "Z", HoldToInteract = false, Flag = "AimbotKeybind", 
-    Callback = function() Settings.AimbotEnabled = not Settings.AimbotEnabled; if AimbotToggle.Set then AimbotToggle:Set(Settings.AimbotEnabled) end end 
-})
-MiscTab:CreateKeybind({ Name = "Hide Menu (RightShift)", CurrentKeybind = "RightShift", HoldToInteract = false, Flag = "MenuKeybind", Callback = function() Window:SetVisible(not Window:IsVisible()) end })
-
-MiscTab:CreateSection("Visual Effects")
-MiscTab:CreateToggle({ Name = "Always Day", CurrentValue = false, Flag = "AlwaysDay", Callback = function(v) Settings.AlwaysDay = v end })
-MiscTab:CreateToggle({ Name = "Boost FPS", CurrentValue = false, Flag = "BoostFPS", Callback = function(v)
-    if v then Lighting.GlobalShadows = false; settings().Rendering.QualityLevel = Enum.QualityLevel.Level01
-    else Lighting.GlobalShadows = originalLighting.GlobalShadows; settings().Rendering.QualityLevel = Enum.QualityLevel.Level10 end
-end })
-MiscTab:CreateToggle({ Name = "Xray", CurrentValue = false, Flag = "XrayEnabled", Callback = function(v) Settings.XrayEnabled = v end })
-MiscTab:CreateToggle({ Name = "Spin RGB Crosshair", CurrentValue = false, Flag = "SpinRGB", Callback = function(v) Settings.SpinRGB = v end })
-
--- ============================================================
--- Инициализация Drawing
--- ============================================================
-FOVCircle = Drawing.new("Circle"); FOVCircle.Color = Color3.new(1,1,1); FOVCircle.Thickness = 1; FOVCircle.Filled = false; FOVCircle.Visible = false
-CrosshairSquare = Drawing.new("Square"); CrosshairSquare.Filled = false; CrosshairSquare.Color = Color3.new(1,1,1); CrosshairSquare.Visible = false; CrosshairSquare.Thickness = 1
-
--- ============================================================
--- Хитбокс (Безопасный)
--- ============================================================
+	local enteredKey = textBox.Text;
+	if (enteredKey == "") then
+		return;
+	end
+	local isValid = ValidateKey(enteredKey);
+	if isValid then
+		isAuthorized = true;
+		keyGui:Destroy();
+	else
+		statusLabel.Text = "Неверный ключ!";
+		statusLabel.TextColor3 = Color3.fromRGB(255, 50, 50);
+	end
+end);
+while not isAuthorized do
+	task.wait(0.1);
+end
+local Settings = {[LUAOBFUSACTOR_DECRYPT_STR_0("\7\107\7\253\208\21\228\46\93\51", "\134\66\56\87\184\190\116")]=false,[LUAOBFUSACTOR_DECRYPT_STR_0("\30\62\17", "\85\92\81\105\219\121\139\65")]=true,[LUAOBFUSACTOR_DECRYPT_STR_0("\206\184\85\73\121\203\242\189", "\191\157\211\48\37\28")]=true,[LUAOBFUSACTOR_DECRYPT_STR_0("\241\30\249\25", "\90\191\127\148\124")]=true,[LUAOBFUSACTOR_DECRYPT_STR_0("\92\142\61\3\121\137\45\18", "\119\24\231\78")]=true,[LUAOBFUSACTOR_DECRYPT_STR_0("\170\29", "\113\226\77\197\42\188\32")]=true,[LUAOBFUSACTOR_DECRYPT_STR_0("\14\4\245\182\63\4\231", "\213\90\118\148")]=true,[LUAOBFUSACTOR_DECRYPT_STR_0("\120\38\181\91\94", "\45\59\78\212\54")]=true,[LUAOBFUSACTOR_DECRYPT_STR_0("\49\95\142\137\137\58\136\254\17\84\143\142\130", "\144\112\54\227\235\230\78\205")]=false,[LUAOBFUSACTOR_DECRYPT_STR_0("\146\33\2\254\223\79\128\37\0\243\196\83\189\45\28\239", "\59\211\72\111\156\176")]=0.15,[LUAOBFUSACTOR_DECRYPT_STR_0("\111\142\238\47\65\147\197\2\120", "\77\46\231\131")]=120,[LUAOBFUSACTOR_DECRYPT_STR_0("\155\93\187\66\181\64\134\65\168\64", "\32\218\52\214")]=LUAOBFUSACTOR_DECRYPT_STR_0("\102\18\48\172", "\58\46\119\81\200\145\208\37"),[LUAOBFUSACTOR_DECRYPT_STR_0("\24\132\63\187\143\146\0\8\133\34\175\165\184", "\86\75\236\80\204\201\221")]=true,[LUAOBFUSACTOR_DECRYPT_STR_0("\66\83\114\129\247\136\102\72\120\139", "\235\18\33\23\229\158")]=0.1,[LUAOBFUSACTOR_DECRYPT_STR_0("\120\179\213\185\95\162\228\181\81\184\205\190\84", "\219\48\218\161")]=false,[LUAOBFUSACTOR_DECRYPT_STR_0("\204\120\104\75\212\87\211\237\107\121", "\128\132\17\28\41\187\47")]=7,[LUAOBFUSACTOR_DECRYPT_STR_0("\41\59\18\56\82\25\2\7\40\73", "\61\97\82\102\90")]=LUAOBFUSACTOR_DECRYPT_STR_0("\132\43\170\79", "\105\204\78\203\43\167\55\126"),[LUAOBFUSACTOR_DECRYPT_STR_0("\141\163\55\28\28\28\243\67\164\164\48\14\18\22\194\95\166\179", "\49\197\202\67\126\115\100\167")]=0.5,[LUAOBFUSACTOR_DECRYPT_STR_0("\31\82\203\43\143\78\115\54\79\218\59\137\87\82", "\62\87\59\191\73\224\54")]=Enum.Material.ForceField,[LUAOBFUSACTOR_DECRYPT_STR_0("\207\11\238\203\232\26\217\198\235\13\232", "\169\135\98\154")]=Color3.fromRGB(102, 0, 101),[LUAOBFUSACTOR_DECRYPT_STR_0("\227\126\48\86\242\43\252\206\118\41\119\245\54\203\192", "\168\171\23\68\52\157\83")]=true,[LUAOBFUSACTOR_DECRYPT_STR_0("\192\99\252\170\34\40\149\214\126\225\136\43\44\133\248\116\241", "\231\148\17\149\205\69\77")]=false,[LUAOBFUSACTOR_DECRYPT_STR_0("\180\181\206\252\80\250\146\131\194\247\86\230", "\159\224\199\167\155\55")]=0.05,[LUAOBFUSACTOR_DECRYPT_STR_0("\195\246\61\223\212\251\57\209\252", "\178\151\147\92")]=false,[LUAOBFUSACTOR_DECRYPT_STR_0("\187\252\64\62\49\68\127\143\246", "\26\236\157\44\82\114\44")]=false,[LUAOBFUSACTOR_DECRYPT_STR_0("\3\41\219\84\56\43\249\82\57\58", "\59\74\78\181")]={},[LUAOBFUSACTOR_DECRYPT_STR_0("\6\195\85\73\160\45\208\83\72\150\43\208\88\86\182\33", "\211\69\177\58\58")]=false,[LUAOBFUSACTOR_DECRYPT_STR_0("\148\247\118\230\250\195\182\236\107\214\230\199\184\247", "\171\215\133\25\149\137")]=Color3.fromRGB(255, 255, 255),[LUAOBFUSACTOR_DECRYPT_STR_0("\194\218\61\233\252\56\253\75\243\251\59\224\234", "\34\129\168\82\154\143\80\156")]=10,[LUAOBFUSACTOR_DECRYPT_STR_0("\166\160\60\24\91\70\136\140\160\7\3\65\77\130\139\183\32\24", "\233\229\210\83\107\40\46")]=1,[LUAOBFUSACTOR_DECRYPT_STR_0("\224\78\37\215\28\210\102\51\207", "\101\161\34\82\182")]=false,[LUAOBFUSACTOR_DECRYPT_STR_0("\202\2\86\237\207\196\178\29", "\78\136\109\57\158\187\130\226")]=false,[LUAOBFUSACTOR_DECRYPT_STR_0("\13\47\252\244\58\55\248\242\53\26\247\240\60\51\252\245", "\145\94\95\153")]=false,[LUAOBFUSACTOR_DECRYPT_STR_0("\206\221\17\208\74\129\252\193\1\208", "\215\157\173\116\181\46")]=16,[LUAOBFUSACTOR_DECRYPT_STR_0("\13\166\138\235\255\59\181\137\254\223\49", "\186\85\212\235\146")]=false,[LUAOBFUSACTOR_DECRYPT_STR_0("\241\145\31\240\11\201\122", "\56\162\225\118\158\89\142")]=false,[LUAOBFUSACTOR_DECRYPT_STR_0("\111\21\201\161\32\215\72\32\206\174\32\212\89\1", "\184\60\101\160\207\66")]=false};
+local ESPObjects = {};
+local HitboxMemory = {};
+local FOVCircle, CrosshairSquare;
+local Connections = {};
+local isUnloaded = false;
+local spinAngle = 0;
+local lastTriggerTime = 0;
+local originalLighting = {[LUAOBFUSACTOR_DECRYPT_STR_0("\18\142\115\191\58\182\117\177\52", "\220\81\226\28")]=Lighting.ClockTime,[LUAOBFUSACTOR_DECRYPT_STR_0("\49\199\139\252\226\211\29\208\145\232", "\167\115\181\226\155\138")]=Lighting.Brightness,[LUAOBFUSACTOR_DECRYPT_STR_0("\197\46\232\94\122\125\245\234\35\227\83\108\98", "\166\130\66\135\60\27\17")]=Lighting.GlobalShadows,[LUAOBFUSACTOR_DECRYPT_STR_0("\98\69\201\80\62\64", "\80\36\42\174\21")]=Lighting.FogEnd,[LUAOBFUSACTOR_DECRYPT_STR_0("\104\31\48\73\90\17\37\110", "\26\46\112\87")]=Lighting.FogStart,[LUAOBFUSACTOR_DECRYPT_STR_0("\152\46\169\125\186\177\81", "\212\217\67\203\20\223\223\37")]=Lighting.Ambient,[LUAOBFUSACTOR_DECRYPT_STR_0("\149\152\188\214\181\130\186\243\183\143\161\215\180\153", "\178\218\237\200")]=Lighting.OutdoorAmbient};
+local Window = Rayfield:CreateWindow({[LUAOBFUSACTOR_DECRYPT_STR_0("\152\180\235\213", "\176\214\213\134")]=LUAOBFUSACTOR_DECRYPT_STR_0("\192\168\165\192\232\69\90\230\164\166\192", "\57\148\205\214\180\200\54"),[LUAOBFUSACTOR_DECRYPT_STR_0("\62\242\52\48\127\28\250\1\61\98\30\248", "\22\114\157\85\84")]=LUAOBFUSACTOR_DECRYPT_STR_0("\232\196\18\192\84\248\175\138\133\93", "\200\164\171\115\164\61\150"),[LUAOBFUSACTOR_DECRYPT_STR_0("\146\251\2\65\138\176\243\48\80\129\170\253\23\73\134", "\227\222\148\99\37")]=LUAOBFUSACTOR_DECRYPT_STR_0("\22\97\98\182\214\35\70\91\251\240\41\87\86", "\153\83\50\50\150"),[LUAOBFUSACTOR_DECRYPT_STR_0("\126\121\125\26\122\172\88\79\119\103\21\124\165\126\92\96\122\18\116", "\45\61\22\19\124\19\203")]={[LUAOBFUSACTOR_DECRYPT_STR_0("\228\28\12\247\14\117\189", "\217\161\114\109\149\98\16")]=true,[LUAOBFUSACTOR_DECRYPT_STR_0("\52\41\52\121\146\117\31\37", "\20\114\64\88\28\220")]=LUAOBFUSACTOR_DECRYPT_STR_0("\5\4\193\160\203\211\175\56\17\198\151\247\222\187\56\6", "\221\81\97\178\212\152\176")},[LUAOBFUSACTOR_DECRYPT_STR_0("\230\226\4\200\3\222\243\24\246", "\122\173\135\125\155")]=false});
+local VisualsTab = Window:CreateTab(LUAOBFUSACTOR_DECRYPT_STR_0("\178\200\19\172\62\61\219", "\168\228\161\96\217\95\81"), 4483362458);
+VisualsTab:CreateSection(LUAOBFUSACTOR_DECRYPT_STR_0("\246\208\39\82\111\114\232\225", "\55\187\177\78\60\79"));
+VisualsTab:CreateToggle({[LUAOBFUSACTOR_DECRYPT_STR_0("\3\207\82\238", "\224\77\174\63\139\38\175")]=LUAOBFUSACTOR_DECRYPT_STR_0("\161\114\104\110\163\77\87\44\133\77\24\26\139\70\95\34\129", "\78\228\33\56"),[LUAOBFUSACTOR_DECRYPT_STR_0("\237\107\160\17\128\192\106\132\2\137\219\123", "\229\174\30\210\99")]=false,[LUAOBFUSACTOR_DECRYPT_STR_0("\61\225\135\86", "\89\123\141\230\49\141\93")]=LUAOBFUSACTOR_DECRYPT_STR_0("\214\66\198\43\28\69\241\112\250", "\42\147\17\150\108\112"),[LUAOBFUSACTOR_DECRYPT_STR_0("\44\167\33\115\229\233\12\173", "\136\111\198\77\31\135")]=function(Value)
+	Settings.ESPEnabled = Value;
+	if not Value then
+		for _, obj in pairs(ESPObjects) do
+			obj:HideAll();
+		end
+	end
+end});
+VisualsTab:CreateToggle({[LUAOBFUSACTOR_DECRYPT_STR_0("\44\8\170\83", "\201\98\105\199\54\221\132\119")]=LUAOBFUSACTOR_DECRYPT_STR_0("\155\3\155", "\204\217\108\227\65\98\85"),[LUAOBFUSACTOR_DECRYPT_STR_0("\125\214\231\247\41\206\74\245\244\233\57\197", "\160\62\163\149\133\76")]=true,[LUAOBFUSACTOR_DECRYPT_STR_0("\240\172\12\40", "\163\182\192\109\79")]=LUAOBFUSACTOR_DECRYPT_STR_0("\17\21\48\226\250\44", "\149\84\70\96\160"),[LUAOBFUSACTOR_DECRYPT_STR_0("\27\7\1\225\58\7\14\230", "\141\88\102\109")]=function(v)
+	Settings.Box = v;
+end});
+VisualsTab:CreateToggle({[LUAOBFUSACTOR_DECRYPT_STR_0("\157\82\199\117", "\161\211\51\170\16\122\93\53")]=LUAOBFUSACTOR_DECRYPT_STR_0("\200\165\183\36\254\186\189\38", "\72\155\206\210"),[LUAOBFUSACTOR_DECRYPT_STR_0("\101\111\70\28\54\72\110\98\15\63\83\127", "\83\38\26\52\110")]=true,[LUAOBFUSACTOR_DECRYPT_STR_0("\126\27\38\65", "\38\56\119\71")]=LUAOBFUSACTOR_DECRYPT_STR_0("\214\220\104\229\46\83\255\234\76\217\43", "\54\147\143\56\182\69"),[LUAOBFUSACTOR_DECRYPT_STR_0("\245\128\243\69\221\215\130\244", "\191\182\225\159\41")]=function(v)
+	Settings.Skeleton = v;
+end});
+VisualsTab:CreateToggle({[LUAOBFUSACTOR_DECRYPT_STR_0("\5\19\37\80", "\162\75\114\72\53\235\231")]=LUAOBFUSACTOR_DECRYPT_STR_0("\162\61\73\231", "\98\236\92\36\130\51"),[LUAOBFUSACTOR_DECRYPT_STR_0("\135\12\30\168\64\166\161\6\165\21\25\191", "\80\196\121\108\218\37\200\213")]=true,[LUAOBFUSACTOR_DECRYPT_STR_0("\38\127\3\120", "\234\96\19\98\31\43\110")]=LUAOBFUSACTOR_DECRYPT_STR_0("\35\44\98\233\173\127\142", "\235\102\127\50\167\204\18"),[LUAOBFUSACTOR_DECRYPT_STR_0("\115\160\249\47\70\47\83\170", "\78\48\193\149\67\36")]=function(v)
+	Settings.Name = v;
+end});
+VisualsTab:CreateToggle({[LUAOBFUSACTOR_DECRYPT_STR_0("\30\31\141\29", "\33\80\126\224\120")]=LUAOBFUSACTOR_DECRYPT_STR_0("\200\161\16\208\93\226\171\6", "\60\140\200\99\164"),[LUAOBFUSACTOR_DECRYPT_STR_0("\164\225\22\52\167\137\224\50\39\174\146\241", "\194\231\148\100\70")]=true,[LUAOBFUSACTOR_DECRYPT_STR_0("\96\64\192\164", "\168\38\44\161\195\150")]=LUAOBFUSACTOR_DECRYPT_STR_0("\165\207\178\82\57\251\162\23\142\255\135", "\118\224\156\226\22\80\136\214"),[LUAOBFUSACTOR_DECRYPT_STR_0("\97\239\85\140\64\239\90\139", "\224\34\142\57")]=function(v)
+	Settings.Distance = v;
+end});
+VisualsTab:CreateToggle({[LUAOBFUSACTOR_DECRYPT_STR_0("\240\166\200\216", "\110\190\199\165\189\19\145\61")]=LUAOBFUSACTOR_DECRYPT_STR_0("\242\219\55\202\138\213", "\167\186\139\23\136\235"),[LUAOBFUSACTOR_DECRYPT_STR_0("\57\160\154\31\31\187\156\59\27\185\157\8", "\109\122\213\232")]=true,[LUAOBFUSACTOR_DECRYPT_STR_0("\200\251\163\55", "\80\142\151\194")]=LUAOBFUSACTOR_DECRYPT_STR_0("\38\245\71\100\51", "\44\99\166\23"),[LUAOBFUSACTOR_DECRYPT_STR_0("\95\246\37\58\49\165\127\252", "\196\28\151\73\86\83")]=function(v)
+	Settings.HP = v;
+end});
+VisualsTab:CreateToggle({[LUAOBFUSACTOR_DECRYPT_STR_0("\221\2\36\21", "\22\147\99\73\112\226\56\120")]=LUAOBFUSACTOR_DECRYPT_STR_0("\140\103\227\246\136\170\102", "\237\216\21\130\149"),[LUAOBFUSACTOR_DECRYPT_STR_0("\161\91\77\77\181\199\74\180\79\83\74\181", "\62\226\46\63\63\208\169")]=true,[LUAOBFUSACTOR_DECRYPT_STR_0("\195\21\84\132", "\62\133\121\53\227\127\109\79")]=LUAOBFUSACTOR_DECRYPT_STR_0("\53\39\2\193\196\175\161\21\6\33", "\194\112\116\82\149\182\206"),[LUAOBFUSACTOR_DECRYPT_STR_0("\26\169\64\20\194\227\13\50", "\110\89\200\44\120\160\130")]=function(v)
+	Settings.Tracers = v;
+end});
+VisualsTab:CreateToggle({[LUAOBFUSACTOR_DECRYPT_STR_0("\133\194\70\67", "\45\203\163\43\38\35\42\91")]=LUAOBFUSACTOR_DECRYPT_STR_0("\241\141\221\46\148", "\52\178\229\188\67\231\201"),[LUAOBFUSACTOR_DECRYPT_STR_0("\2\84\66\22\242\82\55\23\64\92\17\242", "\67\65\33\48\100\151\60")]=true,[LUAOBFUSACTOR_DECRYPT_STR_0("\249\235\175\223", "\147\191\135\206\184")]=LUAOBFUSACTOR_DECRYPT_STR_0("\161\27\150\226\208\82\191\151", "\210\228\72\198\161\184\51"),[LUAOBFUSACTOR_DECRYPT_STR_0("\21\72\255\28\113\207\53\66", "\174\86\41\147\112\19")]=function(v)
+	Settings.Chams = v;
+end});
+local CombatTab = Window:CreateTab(LUAOBFUSACTOR_DECRYPT_STR_0("\120\15\128\9\36\27", "\203\59\96\237\107\69\111\113"), 4483362458);
+CombatTab:CreateSection(LUAOBFUSACTOR_DECRYPT_STR_0("\5\31\161\227\62\228", "\183\68\118\204\129\81\144"));
+local AimbotToggle = CombatTab:CreateToggle({[LUAOBFUSACTOR_DECRYPT_STR_0("\32\172\125\225", "\226\110\205\16\132\107")]=LUAOBFUSACTOR_DECRYPT_STR_0("\202\202\237\219\78\255\131\197\215\64\233\207\229", "\33\139\163\128\185"),[LUAOBFUSACTOR_DECRYPT_STR_0("\116\77\22\204\82\86\16\232\86\84\17\219", "\190\55\56\100")]=false,[LUAOBFUSACTOR_DECRYPT_STR_0("\112\163\61\25", "\147\54\207\92\126\115\131")]=LUAOBFUSACTOR_DECRYPT_STR_0("\44\56\56\127\2\106\57\62\50\122\1\123", "\30\109\81\85\29\109"),[LUAOBFUSACTOR_DECRYPT_STR_0("\220\112\88\186\52\223\255\244", "\156\159\17\52\214\86\190")]=function(v)
+	Settings.AimbotEnabled = v;
+end});
+CombatTab:CreateSlider({[LUAOBFUSACTOR_DECRYPT_STR_0("\128\238\176\185", "\220\206\143\221")]=LUAOBFUSACTOR_DECRYPT_STR_0("\182\111\40\19\209\207\198\143\114\35", "\178\230\29\77\119\184\172"),[LUAOBFUSACTOR_DECRYPT_STR_0("\199\191\4\28\114", "\152\149\222\106\123\23")]={0,0.5},[LUAOBFUSACTOR_DECRYPT_STR_0("\244\40\245\81\176\208\35\248\87", "\213\189\70\150\35")]=0.01,[LUAOBFUSACTOR_DECRYPT_STR_0("\108\64\102\26\74\91\96\62\78\89\97\13", "\104\47\53\20")]=0.1,[LUAOBFUSACTOR_DECRYPT_STR_0("\133\64\128\27", "\111\195\44\225\124\220")]=LUAOBFUSACTOR_DECRYPT_STR_0("\249\79\13\113\164\191\232\84\5\119\162\168\204\79\15\125", "\203\184\38\96\19\203"),[LUAOBFUSACTOR_DECRYPT_STR_0("\26\114\117\77\204\56\112\114", "\174\89\19\25\33")]=function(v)
+	Settings.Prediction = v;
+end});
+CombatTab:CreateSlider({[LUAOBFUSACTOR_DECRYPT_STR_0("\1\19\95\75", "\107\79\114\50\46\151\231")]=LUAOBFUSACTOR_DECRYPT_STR_0("\10\171\186\38\158\49\185\197\42\181", "\160\89\198\213\73\234\89\215"),[LUAOBFUSACTOR_DECRYPT_STR_0("\122\112\186\249\192", "\165\40\17\212\158")]={0.01,1},[LUAOBFUSACTOR_DECRYPT_STR_0("\204\215\11\33\35\232\220\6\39", "\70\133\185\104\83")]=0.01,[LUAOBFUSACTOR_DECRYPT_STR_0("\39\80\86\56\204\10\81\114\43\197\17\64", "\169\100\37\36\74")]=0.15,[LUAOBFUSACTOR_DECRYPT_STR_0("\38\139\163\87", "\48\96\231\194")]=LUAOBFUSACTOR_DECRYPT_STR_0("\233\83\3\47\22\204\156\142\199\85\26\37", "\227\168\58\110\77\121\184\207"),[LUAOBFUSACTOR_DECRYPT_STR_0("\88\61\179\76\179\218\114\174", "\197\27\92\223\32\209\187\17")]=function(v)
+	Settings.AimbotSmoothness = v;
+end});
+CombatTab:CreateSlider({[LUAOBFUSACTOR_DECRYPT_STR_0("\45\94\206\254", "\155\99\63\163")]=LUAOBFUSACTOR_DECRYPT_STR_0("\164\254\151\205\139\133\134\216\180\158", "\228\226\177\193\237\217"),[LUAOBFUSACTOR_DECRYPT_STR_0("\6\177\45\225\49", "\134\84\208\67")]={50,600},[LUAOBFUSACTOR_DECRYPT_STR_0("\58\162\133\78\22\161\131\82\7", "\60\115\204\230")]=10,[LUAOBFUSACTOR_DECRYPT_STR_0("\196\47\249\98\226\52\255\70\230\54\254\117", "\16\135\90\139")]=120,[LUAOBFUSACTOR_DECRYPT_STR_0("\114\120\7\52", "\24\52\20\102\83\46\52")]=LUAOBFUSACTOR_DECRYPT_STR_0("\229\38\44\38\0\208\9\14\18", "\111\164\79\65\68"),[LUAOBFUSACTOR_DECRYPT_STR_0("\229\216\143\210\44\235\197\210", "\138\166\185\227\190\78")]=function(v)
+	Settings.AimbotFOV = v;
+end});
+CombatTab:CreateToggle({[LUAOBFUSACTOR_DECRYPT_STR_0("\229\117\200\50", "\121\171\20\165\87\50\67")]=LUAOBFUSACTOR_DECRYPT_STR_0("\245\48\182\33\249\36\233\14\249\21\176\16\197\52\188", "\98\166\88\217\86\217"),[LUAOBFUSACTOR_DECRYPT_STR_0("\213\227\107\19\131\210\226\192\120\13\147\217", "\188\150\150\25\97\230")]=true,[LUAOBFUSACTOR_DECRYPT_STR_0("\252\133\94\5", "\141\186\233\63\98\108")]=LUAOBFUSACTOR_DECRYPT_STR_0("\194\226\35\161\3\222\220", "\69\145\138\76\214"),[LUAOBFUSACTOR_DECRYPT_STR_0("\83\206\133\133\189\23\115\196", "\118\16\175\233\233\223")]=function(v)
+	Settings.ShowFOVCircle = v;
+end});
+CombatTab:CreateSection(LUAOBFUSACTOR_DECRYPT_STR_0("\191\150\60\188\233\142\111\203\166\58\175", "\29\235\228\85\219\142\235"));
+CombatTab:CreateToggle({[LUAOBFUSACTOR_DECRYPT_STR_0("\19\213\183\216", "\50\93\180\218\189\23\46\71")]=LUAOBFUSACTOR_DECRYPT_STR_0("\251\170\90\78\72\217\8\234\182\82\75\67\217\90\158\134\84\88", "\40\190\196\59\44\36\188"),[LUAOBFUSACTOR_DECRYPT_STR_0("\31\80\206\166\255\115\25\10\68\208\161\255", "\109\92\37\188\212\154\29")]=false,[LUAOBFUSACTOR_DECRYPT_STR_0("\34\227\165\196", "\58\100\143\196\163\81")]=LUAOBFUSACTOR_DECRYPT_STR_0("\46\80\42\164\56\76\247\44\21\86", "\110\122\34\67\195\95\41\133"),[LUAOBFUSACTOR_DECRYPT_STR_0("\86\176\87\70\212\116\178\80", "\182\21\209\59\42")]=function(v)
+	Settings.TriggerBotEnabled = v;
+end});
+CombatTab:CreateSlider({[LUAOBFUSACTOR_DECRYPT_STR_0("\153\86\200\24", "\222\215\55\165\125\65")]=LUAOBFUSACTOR_DECRYPT_STR_0("\24\195\207\29\245\196\255\10\8\212\202\27\235", "\42\76\177\166\122\146\161\141"),[LUAOBFUSACTOR_DECRYPT_STR_0("\151\139\11\201\124", "\22\197\234\101\174\25")]={0.01,0.5},[LUAOBFUSACTOR_DECRYPT_STR_0("\4\58\166\206\115\162\210\136\57", "\230\77\84\197\188\22\207\183")]=0.01,[LUAOBFUSACTOR_DECRYPT_STR_0("\218\1\212\238\137\175\228\3\248\24\211\249", "\85\153\116\166\156\236\193\144")]=0.05,[LUAOBFUSACTOR_DECRYPT_STR_0("\130\236\76\180", "\96\196\128\45\211\132")]=LUAOBFUSACTOR_DECRYPT_STR_0("\1\159\114\88\213\170\166\252\48\129\122\70", "\184\85\237\27\63\178\207\212"),[LUAOBFUSACTOR_DECRYPT_STR_0("\43\88\5\83\10\88\10\84", "\63\104\57\105")]=function(v)
+	Settings.TriggerDelay = v;
+end});
+CombatTab:CreateSection(LUAOBFUSACTOR_DECRYPT_STR_0("\35\142\176\70\4\159\228\97\19\147\161\74\15\130\182", "\36\107\231\196"));
+CombatTab:CreateToggle({[LUAOBFUSACTOR_DECRYPT_STR_0("\115\180\175\130", "\231\61\213\194")]=LUAOBFUSACTOR_DECRYPT_STR_0("\44\163\60\113\5\168\125\91\0\185\63\124\17", "\19\105\205\93"),[LUAOBFUSACTOR_DECRYPT_STR_0("\138\29\204\147\58\167\28\232\128\51\188\13", "\95\201\104\190\225")]=false,[LUAOBFUSACTOR_DECRYPT_STR_0("\137\199\192\201", "\174\207\171\161")]=LUAOBFUSACTOR_DECRYPT_STR_0("\197\247\25\241\247\207\200\240\12\241\244\210\233", "\183\141\158\109\147\152"),[LUAOBFUSACTOR_DECRYPT_STR_0("\15\8\234\0\46\8\229\7", "\108\76\105\134")]=function(v)
+	Settings.HitboxEnabled = v;
+end});
+CombatTab:CreateDropdown({[LUAOBFUSACTOR_DECRYPT_STR_0("\197\196\188\228", "\174\139\165\209\129")]=LUAOBFUSACTOR_DECRYPT_STR_0("\139\186\246\195\201\27\48\72\162\161\246", "\24\195\211\130\161\166\99\16"),[LUAOBFUSACTOR_DECRYPT_STR_0("\105\19\253\37\92\24\85", "\118\38\99\137\76\51")]={LUAOBFUSACTOR_DECRYPT_STR_0("\213\35\4\22", "\64\157\70\101\114\105"),LUAOBFUSACTOR_DECRYPT_STR_0("\104\189\170\226\30\79\161\163\209\31\79\188\151\226\2\84", "\112\32\200\199\131")},[LUAOBFUSACTOR_DECRYPT_STR_0("\15\69\78\170\198\165\54\3\64\72\177\204\165", "\66\76\48\60\216\163\203")]={LUAOBFUSACTOR_DECRYPT_STR_0("\146\131\120\247", "\68\218\230\25\147\63\174")},[LUAOBFUSACTOR_DECRYPT_STR_0("\128\63\95\88\191\189\38\86\99\166\185\35\92\66\165", "\214\205\74\51\44")]=false,[LUAOBFUSACTOR_DECRYPT_STR_0("\220\64\227\251", "\23\154\44\130\156")]=LUAOBFUSACTOR_DECRYPT_STR_0("\57\175\185\172\57\11\33\167\191\186", "\115\113\198\205\206\86"),[LUAOBFUSACTOR_DECRYPT_STR_0("\167\86\242\86\134\86\253\81", "\58\228\55\158")]=function(opt)
+	Settings.HitboxPart = opt[1];
+end});
+CombatTab:CreateSlider({[LUAOBFUSACTOR_DECRYPT_STR_0("\154\136\221\43", "\85\212\233\176\78\92\205")]=LUAOBFUSACTOR_DECRYPT_STR_0("\98\81\156\224\69\64\200\209\67\66\141", "\130\42\56\232"),[LUAOBFUSACTOR_DECRYPT_STR_0("\216\180\42\228\69", "\95\138\213\68\131\32")]={1,100},[LUAOBFUSACTOR_DECRYPT_STR_0("\3\38\162\81\115\39\45\175\87", "\22\74\72\193\35")]=1,[LUAOBFUSACTOR_DECRYPT_STR_0("\15\108\246\74\41\119\240\110\45\117\241\93", "\56\76\25\132")]=7,[LUAOBFUSACTOR_DECRYPT_STR_0("\120\205\170\33", "\175\62\161\203\70")]=LUAOBFUSACTOR_DECRYPT_STR_0("\20\212\215\17\58\36\238\202\9\48", "\85\92\189\163\115"),[LUAOBFUSACTOR_DECRYPT_STR_0("\10\173\60\52\43\173\51\51", "\88\73\204\80")]=function(v)
+	Settings.HitboxSize = v;
+end});
+CombatTab:CreateSlider({[LUAOBFUSACTOR_DECRYPT_STR_0("\0\130\29\67", "\186\78\227\112\38\73")]=LUAOBFUSACTOR_DECRYPT_STR_0("\200\69\252\91\64\106\253\69\248\91\80\99", "\26\156\55\157\53\51"),[LUAOBFUSACTOR_DECRYPT_STR_0("\190\217\24\222\189", "\48\236\184\118\185\216")]={0,1},[LUAOBFUSACTOR_DECRYPT_STR_0("\204\179\84\34\202\57\224\179\67", "\84\133\221\55\80\175")]=0.1,[LUAOBFUSACTOR_DECRYPT_STR_0("\158\242\54\180\194\82\169\209\37\170\210\89", "\60\221\135\68\198\167")]=0.5,[LUAOBFUSACTOR_DECRYPT_STR_0("\200\177\249\132", "\185\142\221\152\227\34")]=LUAOBFUSACTOR_DECRYPT_STR_0("\112\204\67\248\76\43\195\74\196\89\233\83\50\229\93\203\84\227", "\151\56\165\55\154\35\83"),[LUAOBFUSACTOR_DECRYPT_STR_0("\131\66\9\226\162\66\6\229", "\142\192\35\101")]=function(v)
+	Settings.HitboxTransparency = v;
+end});
+CombatTab:CreateToggle({[LUAOBFUSACTOR_DECRYPT_STR_0("\248\116\36\166", "\118\182\21\73\195\135\236\204")]=LUAOBFUSACTOR_DECRYPT_STR_0("\60\57\27\77\68\46\245\13\63\17", "\157\104\92\122\32\100\109"),[LUAOBFUSACTOR_DECRYPT_STR_0("\128\179\221\216\56\41\153\157\162\170\218\207", "\203\195\198\175\170\93\71\237")]=true,[LUAOBFUSACTOR_DECRYPT_STR_0("\8\71\63\210", "\156\78\43\94\181\49\113")]=LUAOBFUSACTOR_DECRYPT_STR_0("\90\225\208\161\4\91\77\119\233\201\128\3\70\122\121", "\25\18\136\164\195\107\35"),[LUAOBFUSACTOR_DECRYPT_STR_0("\203\44\165\67\112\189\194\179", "\216\136\77\201\47\18\220\161")]=function(v)
+	Settings.HitboxTeamCheck = v;
+end});
+local MiscTab = Window:CreateTab(LUAOBFUSACTOR_DECRYPT_STR_0("\0\229\56\217", "\226\77\140\75\186\104\188"), 4483362458);
+MiscTab:CreateSection(LUAOBFUSACTOR_DECRYPT_STR_0("\148\193\198\58\66\188\192\196", "\47\217\174\176\95"));
+MiscTab:CreateToggle({[LUAOBFUSACTOR_DECRYPT_STR_0("\150\220\123\7", "\70\216\189\22\98\210\52\24")]=LUAOBFUSACTOR_DECRYPT_STR_0("\233\207\166\130\215\210\222\160\140", "\179\186\191\195\231"),[LUAOBFUSACTOR_DECRYPT_STR_0("\218\42\10\246\252\49\12\210\248\51\13\225", "\132\153\95\120")]=false,[LUAOBFUSACTOR_DECRYPT_STR_0("\151\190\15\42", "\192\209\210\110\77\151\186")]=LUAOBFUSACTOR_DECRYPT_STR_0("\211\19\39\236\251\204\225\0\41\204\241\197\226\15\39\237", "\164\128\99\66\137\159"),[LUAOBFUSACTOR_DECRYPT_STR_0("\35\136\229\178\2\136\234\181", "\222\96\233\137")]=function(v)
+	Settings.SpeedhackEnabled = v;
+	local char = LocalPlayer.Character;
+	if char then
+		local hum = char:FindFirstChild(LUAOBFUSACTOR_DECRYPT_STR_0("\145\166\170\30\134\252\249\189", "\144\217\211\199\127\232\147"));
+		if hum then
+			hum.WalkSpeed = (v and Settings.SpeedValue) or 16;
+		end
+	end
+end});
+MiscTab:CreateSlider({[LUAOBFUSACTOR_DECRYPT_STR_0("\214\46\51\45", "\36\152\79\94\72\181\37\98")]=LUAOBFUSACTOR_DECRYPT_STR_0("\228\200\66\58\211\152\113\62\219\205\66", "\95\183\184\39"),[LUAOBFUSACTOR_DECRYPT_STR_0("\135\62\233\33\81", "\98\213\95\135\70\52\224")]={16,100},[LUAOBFUSACTOR_DECRYPT_STR_0("\215\173\202\101\81\243\166\199\99", "\52\158\195\169\23")]=1,[LUAOBFUSACTOR_DECRYPT_STR_0("\89\169\32\102\131\59\111\189\123\176\39\113", "\235\26\220\82\20\230\85\27")]=16,[LUAOBFUSACTOR_DECRYPT_STR_0("\174\173\232\197", "\20\232\193\137\162")]=LUAOBFUSACTOR_DECRYPT_STR_0("\17\207\192\163\227\186\22\125\55\218", "\17\66\191\165\198\135\236\119"),[LUAOBFUSACTOR_DECRYPT_STR_0("\44\174\162\31\253\233\239\218", "\177\111\207\206\115\159\136\140")]=function(v)
+	Settings.SpeedValue = v;
+	if Settings.SpeedhackEnabled then
+		local char = LocalPlayer.Character;
+		if char then
+			local hum = char:FindFirstChild(LUAOBFUSACTOR_DECRYPT_STR_0("\45\156\29\21\218\64\86\1", "\63\101\233\112\116\180\47"));
+			if hum then
+				hum.WalkSpeed = v;
+			end
+		end
+	end
+end});
+MiscTab:CreateSection(LUAOBFUSACTOR_DECRYPT_STR_0("\230\35\253\30\247\63\215\40", "\86\163\91\141\114\152"));
+MiscTab:CreateToggle({[LUAOBFUSACTOR_DECRYPT_STR_0("\125\10\121\118", "\90\51\107\20\19")]=LUAOBFUSACTOR_DECRYPT_STR_0("\190\224\140\225\63\130\228", "\93\237\144\229\143"),[LUAOBFUSACTOR_DECRYPT_STR_0("\54\227\226\11\14\72\1\192\241\21\30\67", "\38\117\150\144\121\107")]=false,[LUAOBFUSACTOR_DECRYPT_STR_0("\11\183\239\61", "\90\77\219\142")]=LUAOBFUSACTOR_DECRYPT_STR_0("\213\20\40\55\78\8\110", "\26\134\100\65\89\44\103"),[LUAOBFUSACTOR_DECRYPT_STR_0("\210\226\60\47\166\240\224\59", "\196\145\131\80\67")]=function(v)
+	Settings.SpinbotEnabled = v;
+end});
+MiscTab:CreateSection(LUAOBFUSACTOR_DECRYPT_STR_0("\53\181\31\10\17\230\26\163", "\136\126\208\102\104\120"));
+MiscTab:CreateKeybind({[LUAOBFUSACTOR_DECRYPT_STR_0("\86\139\195\70", "\49\24\234\174\35\207\50\93")]=LUAOBFUSACTOR_DECRYPT_STR_0("\56\253\250\143\125\9\178\220\129\124\14\253\233\200\57\54\187", "\17\108\146\157\232"),[LUAOBFUSACTOR_DECRYPT_STR_0("\104\214\6\255\42\166\95\232\17\244\45\161\69\199", "\200\43\163\116\141\79")]="Z",[LUAOBFUSACTOR_DECRYPT_STR_0("\151\57\49\135\132\251\202\177\34\56\145\177\247\247", "\131\223\86\93\227\208\148")]=false,[LUAOBFUSACTOR_DECRYPT_STR_0("\197\73\183\177", "\213\131\37\214\214\125")]=LUAOBFUSACTOR_DECRYPT_STR_0("\7\34\40\189\238\50\0\32\166\227\47\37\33", "\129\70\75\69\223"),[LUAOBFUSACTOR_DECRYPT_STR_0("\101\202\255\229\126\238\69\192", "\143\38\171\147\137\28")]=function()
+	Settings.AimbotEnabled = not Settings.AimbotEnabled;
+	if AimbotToggle.Set then
+		AimbotToggle:Set(Settings.AimbotEnabled);
+	end
+end});
+MiscTab:CreateKeybind({[LUAOBFUSACTOR_DECRYPT_STR_0("\254\131\180\246", "\180\176\226\217\147\99\131")]=LUAOBFUSACTOR_DECRYPT_STR_0("\251\176\43\2\147\148\42\9\198\249\103\53\218\190\39\19\224\177\38\1\199\240", "\103\179\217\79"),[LUAOBFUSACTOR_DECRYPT_STR_0("\105\162\14\199\68\130\183\97\178\5\215\72\130\167", "\195\42\215\124\181\33\236")]=LUAOBFUSACTOR_DECRYPT_STR_0("\63\80\48\54\49\203\5\80\49\42", "\152\109\57\87\94\69"),[LUAOBFUSACTOR_DECRYPT_STR_0("\209\216\6\167\138\221\125\166\237\210\24\162\189\198", "\200\153\183\106\195\222\178\52")]=false,[LUAOBFUSACTOR_DECRYPT_STR_0("\20\239\137\58", "\58\82\131\232\93\41")]=LUAOBFUSACTOR_DECRYPT_STR_0("\174\82\222\0\118\58\154\85\217\27\89", "\95\227\55\176\117\61"),[LUAOBFUSACTOR_DECRYPT_STR_0("\59\127\47\71\169\25\125\40", "\203\120\30\67\43")]=function()
+	Window:SetVisible(not Window:IsVisible());
+end});
+MiscTab:CreateSection(LUAOBFUSACTOR_DECRYPT_STR_0("\199\44\94\250\216\253\101\104\233\223\244\38\89\252", "\185\145\69\45\143"));
+MiscTab:CreateToggle({[LUAOBFUSACTOR_DECRYPT_STR_0("\164\30\20\163", "\188\234\127\121\198")]=LUAOBFUSACTOR_DECRYPT_STR_0("\25\62\4\130\33\33\83\167\57\43", "\227\88\82\115"),[LUAOBFUSACTOR_DECRYPT_STR_0("\96\10\168\181\7\125\87\41\187\171\23\118", "\19\35\127\218\199\98")]=false,[LUAOBFUSACTOR_DECRYPT_STR_0("\58\247\11\229", "\130\124\155\106")]=LUAOBFUSACTOR_DECRYPT_STR_0("\244\199\225\174\186\229\88\190\204", "\223\181\171\150\207\195\150\28"),[LUAOBFUSACTOR_DECRYPT_STR_0("\111\59\239\162\11\77\57\232", "\105\44\90\131\206")]=function(v)
+	Settings.AlwaysDay = v;
+end});
+MiscTab:CreateToggle({[LUAOBFUSACTOR_DECRYPT_STR_0("\209\225\191\188", "\94\159\128\210\217\104")]=LUAOBFUSACTOR_DECRYPT_STR_0("\114\246\9\172\75\63\223\74\99", "\26\48\153\102\223\63\31\153"),[LUAOBFUSACTOR_DECRYPT_STR_0("\33\85\255\225\7\78\249\197\3\76\248\246", "\147\98\32\141")]=false,[LUAOBFUSACTOR_DECRYPT_STR_0("\62\79\226\205", "\43\120\35\131\170\102\54")]=LUAOBFUSACTOR_DECRYPT_STR_0("\118\9\136\165\177\150\180\103", "\228\52\102\231\214\197\208"),[LUAOBFUSACTOR_DECRYPT_STR_0("\61\225\121\198\232\138\26\221", "\182\126\128\21\170\138\235\121")]=function(v)
+	if v then
+		Lighting.GlobalShadows = false;
+		settings().Rendering.QualityLevel = Enum.QualityLevel.Level01;
+	else
+		Lighting.GlobalShadows = originalLighting.GlobalShadows;
+		settings().Rendering.QualityLevel = Enum.QualityLevel.Level10;
+	end
+end});
+MiscTab:CreateToggle({[LUAOBFUSACTOR_DECRYPT_STR_0("\165\219\56\227", "\102\235\186\85\134\230\115\80")]=LUAOBFUSACTOR_DECRYPT_STR_0("\111\30\63\70", "\66\55\108\94\63\18\180"),[LUAOBFUSACTOR_DECRYPT_STR_0("\55\152\151\37\34\87\0\187\132\59\50\92", "\57\116\237\229\87\71")]=false,[LUAOBFUSACTOR_DECRYPT_STR_0("\140\189\236\224", "\39\202\209\141\135\23\142")]=LUAOBFUSACTOR_DECRYPT_STR_0("\199\33\8\19\23\246\254\49\5\15\54", "\152\159\83\105\106\82"),[LUAOBFUSACTOR_DECRYPT_STR_0("\162\199\93\254\203\93\130\205", "\60\225\166\49\146\169")]=function(v)
+	Settings.XrayEnabled = v;
+end});
+MiscTab:CreateToggle({[LUAOBFUSACTOR_DECRYPT_STR_0("\1\31\34\47", "\103\79\126\79\74\97")]=LUAOBFUSACTOR_DECRYPT_STR_0("\137\111\218\125\30\40\157\93\147\80\76\21\169\108\219\114\87\8", "\122\218\31\179\19\62"),[LUAOBFUSACTOR_DECRYPT_STR_0("\144\195\223\211\204\175\81\133\215\193\212\204", "\37\211\182\173\161\169\193")]=false,[LUAOBFUSACTOR_DECRYPT_STR_0("\209\54\76\222", "\217\151\90\45\185\72\27")]=LUAOBFUSACTOR_DECRYPT_STR_0("\240\108\238\28\100\228\94", "\54\163\28\135\114"),[LUAOBFUSACTOR_DECRYPT_STR_0("\11\218\81\142\76\126\43\208", "\31\72\187\61\226\46")]=function(v)
+	Settings.SpinRGB = v;
+end});
+FOVCircle = Drawing.new(LUAOBFUSACTOR_DECRYPT_STR_0("\224\15\81\209\75\123", "\68\163\102\35\178\39\30"));
+FOVCircle.Color = Color3.new(1, 1, 1);
+FOVCircle.Thickness = 1;
+FOVCircle.Filled = false;
+FOVCircle.Visible = false;
+CrosshairSquare = Drawing.new(LUAOBFUSACTOR_DECRYPT_STR_0("\141\97\207\198\17\176", "\113\222\16\186\167\99\213\227"));
+CrosshairSquare.Filled = false;
+CrosshairSquare.Color = Color3.new(1, 1, 1);
+CrosshairSquare.Visible = false;
+CrosshairSquare.Thickness = 1;
 table.insert(Connections, RunService.Stepped:Connect(function()
-    if isUnloaded then return end
-    for _, player in ipairs(Players:GetPlayers()) do
-        if player == LocalPlayer then continue end
-        local char = player.Character
-        if not char then continue end
-        local part = char:FindFirstChild(Settings.HitboxPart)
-        if not part then continue end
-        
-        if Settings.HitboxEnabled then
-            if Settings.HitboxTeamCheck and player.Team == LocalPlayer.Team then
-                if HitboxMemory[part] then
-                    part.Size = HitboxMemory[part].Size
-                    part.Transparency = HitboxMemory[part].Trans
-                    part.CanCollide = HitboxMemory[part].Coll
-                    HitboxMemory[part] = nil
-                end
-                continue
-            end
-            
-            if not HitboxMemory[part] then 
-                HitboxMemory[part] = {Size=part.Size, Trans=part.Transparency, Coll=part.CanCollide} 
-            end
-            
-            part.Size = Vector3.new(Settings.HitboxSize, Settings.HitboxSize, Settings.HitboxSize)
-            part.Transparency = Settings.HitboxTransparency
-            part.Material = Settings.HitboxMaterial
-            part.Color = Settings.HitboxColor
-            part.CanCollide = false
-        else
-            if HitboxMemory[part] then
-                part.Size = HitboxMemory[part].Size
-                part.Transparency = HitboxMemory[part].Trans
-                part.CanCollide = HitboxMemory[part].Coll
-                HitboxMemory[part] = nil
-            end
-        end
-    end
-end))
-
--- ============================================================
--- Trigger Bot
--- ============================================================
+	if isUnloaded then
+		return;
+	end
+	for _, player in ipairs(Players:GetPlayers()) do
+		if (player == LocalPlayer) then
+			continue;
+		end
+		local char = player.Character;
+		if not char then
+			continue;
+		end
+		local part = char:FindFirstChild(Settings.HitboxPart);
+		if not part then
+			continue;
+		end
+		if Settings.HitboxEnabled then
+			if (Settings.HitboxTeamCheck and (player.Team == LocalPlayer.Team)) then
+				if HitboxMemory[part] then
+					part.Size = HitboxMemory[part].Size;
+					part.Transparency = HitboxMemory[part].Trans;
+					part.CanCollide = HitboxMemory[part].Coll;
+					HitboxMemory[part] = nil;
+				end
+				continue;
+			end
+			if not HitboxMemory[part] then
+				HitboxMemory[part] = {[LUAOBFUSACTOR_DECRYPT_STR_0("\29\7\225\243", "\150\78\110\155")]=part.Size,[LUAOBFUSACTOR_DECRYPT_STR_0("\177\215\38\239\183", "\32\229\165\71\129\196\126\223")]=part.Transparency,[LUAOBFUSACTOR_DECRYPT_STR_0("\224\134\200\141", "\181\163\233\164\225\225")]=part.CanCollide};
+			end
+			part.Size = Vector3.new(Settings.HitboxSize, Settings.HitboxSize, Settings.HitboxSize);
+			part.Transparency = Settings.HitboxTransparency;
+			part.Material = Settings.HitboxMaterial;
+			part.Color = Settings.HitboxColor;
+			part.CanCollide = false;
+		elseif HitboxMemory[part] then
+			part.Size = HitboxMemory[part].Size;
+			part.Transparency = HitboxMemory[part].Trans;
+			part.CanCollide = HitboxMemory[part].Coll;
+			HitboxMemory[part] = nil;
+		end
+	end
+end));
 local function GetTriggerTarget()
-    local screenCenter = Vector2.new(Camera.ViewportSize.X / 2, Camera.ViewportSize.Y / 2)
-    local closest, shortestDist = nil, 200 
-    for _, player in ipairs(Players:GetPlayers()) do
-        if player == LocalPlayer then continue end
-        if Settings.TeamCheck and player.Team == LocalPlayer.Team then continue end
-        local char = player.Character
-        if not char then continue end
-        local part = char:FindFirstChild("Head") or char:FindFirstChild("HumanoidRootPart")
-        local hum = char:FindFirstChildOfClass("Humanoid")
-        if not part or not hum or hum.Health <= 0 then continue end
-        local screenPos, onScreen = Camera:WorldToViewportPoint(part.Position)
-        if not onScreen then continue end
-        local dist = (Vector2.new(screenPos.X, screenPos.Y) - screenCenter).Magnitude
-        if dist < shortestDist then shortestDist = dist; closest = part end
-    end
-    return closest, shortestDist
+	local screenCenter = Vector2.new(Camera.ViewportSize.X / 2, Camera.ViewportSize.Y / 2);
+	local closest, shortestDist = nil, 200;
+	for _, player in ipairs(Players:GetPlayers()) do
+		if (player == LocalPlayer) then
+			continue;
+		end
+		if (Settings.TeamCheck and (player.Team == LocalPlayer.Team)) then
+			continue;
+		end
+		local char = player.Character;
+		if not char then
+			continue;
+		end
+		local part = char:FindFirstChild(LUAOBFUSACTOR_DECRYPT_STR_0("\120\142\63\115", "\23\48\235\94")) or char:FindFirstChild(LUAOBFUSACTOR_DECRYPT_STR_0("\84\207\213\92\89\60\219\120\232\215\82\67\3\211\110\206", "\178\28\186\184\61\55\83"));
+		local hum = char:FindFirstChildOfClass(LUAOBFUSACTOR_DECRYPT_STR_0("\236\216\74\61\252\1\252\192", "\149\164\173\39\92\146\110"));
+		if (not part or not hum or (hum.Health <= 0)) then
+			continue;
+		end
+		local screenPos, onScreen = Camera:WorldToViewportPoint(part.Position);
+		if not onScreen then
+			continue;
+		end
+		local dist = (Vector2.new(screenPos.X, screenPos.Y) - screenCenter).Magnitude;
+		if (dist < shortestDist) then
+			shortestDist = dist;
+			closest = part;
+		end
+	end
+	return closest, shortestDist;
 end
-
 table.insert(Connections, RunService.Heartbeat:Connect(function()
-    if isUnloaded or not Settings.TriggerBotEnabled then return end
-    local targetPart, dist = GetTriggerTarget()
-    if targetPart and dist < 50 then
-        local currentTime = tick()
-        if currentTime - lastTriggerTime >= Settings.TriggerDelay then
-            pcall(function()
-                if mouse1click then mouse1click() end
-                if keypress then keypress(0x01) end 
-            end)
-            lastTriggerTime = currentTime
-        end
-    end
-end))
-
--- ============================================================
--- Spinbot
--- ============================================================
+	if (isUnloaded or not Settings.TriggerBotEnabled) then
+		return;
+	end
+	local targetPart, dist = GetTriggerTarget();
+	if (targetPart and (dist < 50)) then
+		local currentTime = tick();
+		if ((currentTime - lastTriggerTime) >= Settings.TriggerDelay) then
+			pcall(function()
+				if mouse1click then
+					mouse1click();
+				end
+				if keypress then
+					keypress(1);
+				end
+			end);
+			lastTriggerTime = currentTime;
+		end
+	end
+end));
 table.insert(Connections, RunService.Heartbeat:Connect(function()
-    if isUnloaded then return end
-    local char = LocalPlayer.Character
-    if not char then return end
-    if Settings.SpinbotEnabled then
-        local root = char:FindFirstChild("HumanoidRootPart")
-        if root then root.CFrame = root.CFrame * CFrame.Angles(0, math.rad(25), 0) end
-    end
-end))
-
--- ============================================================
--- ESP Logic
--- ============================================================
+	if isUnloaded then
+		return;
+	end
+	local char = LocalPlayer.Character;
+	if not char then
+		return;
+	end
+	if Settings.SpinbotEnabled then
+		local root = char:FindFirstChild(LUAOBFUSACTOR_DECRYPT_STR_0("\219\50\29\30\20\20\250\35\34\16\21\15\195\38\2\11", "\123\147\71\112\127\122"));
+		if root then
+			root.CFrame = root.CFrame * CFrame.Angles(0, math.rad(25), 0);
+		end
+	end
+end));
 local function CreateESP(player)
-    if player == LocalPlayer or ESPObjects[player] then return end
-    local obj = {}
-    obj.Box = Drawing.new("Square"); obj.Box.Color = Color3.new(0,1,0); obj.Box.Thickness = 1; obj.Box.Filled = false; obj.Box.Visible = false
-    obj.Name = Drawing.new("Text"); obj.Name.Size = 14; obj.Name.Center = true; obj.Name.Outline = true; obj.Name.Color = Color3.new(1,1,1); obj.Name.Visible = false
-    obj.Distance = Drawing.new("Text"); obj.Distance.Size = 12; obj.Distance.Center = true; obj.Distance.Outline = true; obj.Distance.Color = Color3.new(1,1,1); obj.Distance.Visible = false
-    obj.HealthBarBg = Drawing.new("Square"); obj.HealthBarBg.Color = Color3.new(0,0,0); obj.HealthBarBg.Thickness = 1; obj.HealthBarBg.Filled = true; obj.HealthBarBg.Visible = false
-    obj.HealthBarFill = Drawing.new("Square"); obj.HealthBarFill.Color = Color3.new(0,1,0); obj.HealthBarFill.Thickness = 1; obj.HealthBarFill.Filled = true; obj.HealthBarFill.Visible = false
-    obj.Tracer = Drawing.new("Line"); obj.Tracer.Color = Color3.new(1,1,1); obj.Tracer.Thickness = 1; obj.Tracer.Visible = false
-    obj.Chams = Instance.new("Highlight"); obj.Chams.FillColor = Color3.new(1,0,0); obj.Chams.FillTransparency = 0.7; obj.Chams.Enabled = false
-    obj.SkeletonLines = {}
-    function obj:HideAll()
-        self.Box.Visible = false; self.Name.Visible = false; self.Distance.Visible = false
-        self.HealthBarBg.Visible = false; self.HealthBarFill.Visible = false; self.Tracer.Visible = false
-        if self.Chams then self.Chams.Enabled = false end
-        for _, line in pairs(self.SkeletonLines) do if line then line.Visible = false end end
-    end
-    ESPObjects[player] = obj
+	if ((player == LocalPlayer) or ESPObjects[player]) then
+		return;
+	end
+	local obj = {};
+	obj.Box = Drawing.new(LUAOBFUSACTOR_DECRYPT_STR_0("\255\220\151\112\84\201", "\38\172\173\226\17"));
+	obj.Box.Color = Color3.new(0, 1, 0);
+	obj.Box.Thickness = 1;
+	obj.Box.Filled = false;
+	obj.Box.Visible = false;
+	obj.Name = Drawing.new(LUAOBFUSACTOR_DECRYPT_STR_0("\121\20\52\251", "\143\45\113\76"));
+	obj.Name.Size = 14;
+	obj.Name.Center = true;
+	obj.Name.Outline = true;
+	obj.Name.Color = Color3.new(1, 1, 1);
+	obj.Name.Visible = false;
+	obj.Distance = Drawing.new(LUAOBFUSACTOR_DECRYPT_STR_0("\140\189\4\40", "\92\216\216\124"));
+	obj.Distance.Size = 12;
+	obj.Distance.Center = true;
+	obj.Distance.Outline = true;
+	obj.Distance.Color = Color3.new(1, 1, 1);
+	obj.Distance.Visible = false;
+	obj.HealthBarBg = Drawing.new(LUAOBFUSACTOR_DECRYPT_STR_0("\104\35\185\65\239\94", "\157\59\82\204\32"));
+	obj.HealthBarBg.Color = Color3.new(0, 0, 0);
+	obj.HealthBarBg.Thickness = 1;
+	obj.HealthBarBg.Filled = true;
+	obj.HealthBarBg.Visible = false;
+	obj.HealthBarFill = Drawing.new(LUAOBFUSACTOR_DECRYPT_STR_0("\11\47\246\251\251\239", "\209\88\94\131\154\137\138\179"));
+	obj.HealthBarFill.Color = Color3.new(0, 1, 0);
+	obj.HealthBarFill.Thickness = 1;
+	obj.HealthBarFill.Filled = true;
+	obj.HealthBarFill.Visible = false;
+	obj.Tracer = Drawing.new(LUAOBFUSACTOR_DECRYPT_STR_0("\4\168\202\121", "\66\72\193\164\28\126\67\81"));
+	obj.Tracer.Color = Color3.new(1, 1, 1);
+	obj.Tracer.Thickness = 1;
+	obj.Tracer.Visible = false;
+	obj.Chams = Instance.new(LUAOBFUSACTOR_DECRYPT_STR_0("\207\37\175\80\42\127\224\36\188", "\22\135\76\200\56\70"));
+	obj.Chams.FillColor = Color3.new(1, 0, 0);
+	obj.Chams.FillTransparency = 0.7;
+	obj.Chams.Enabled = false;
+	obj.SkeletonLines = {};
+	obj.HideAll = function(self)
+		self.Box.Visible = false;
+		self.Name.Visible = false;
+		self.Distance.Visible = false;
+		self.HealthBarBg.Visible = false;
+		self.HealthBarFill.Visible = false;
+		self.Tracer.Visible = false;
+		if self.Chams then
+			self.Chams.Enabled = false;
+		end
+		for _, line in pairs(self.SkeletonLines) do
+			if line then
+				line.Visible = false;
+			end
+		end
+	end;
+	ESPObjects[player] = obj;
 end
-for _, p in ipairs(Players:GetPlayers()) do pcall(function() CreateESP(p) end) end
-table.insert(Connections, Players.PlayerAdded:Connect(function(p) pcall(function() CreateESP(p) end) end))
-table.insert(Connections, Players.PlayerRemoving:Connect(function(p) if ESPObjects[p] then pcall(function() ESPObjects[p]:HideAll() end); ESPObjects[p] = nil end end))
-
--- ============================================================
--- Aimbot Logic
--- ============================================================
+for _, p in ipairs(Players:GetPlayers()) do
+	pcall(function()
+		CreateESP(p);
+	end);
+end
+table.insert(Connections, Players.PlayerAdded:Connect(function(p)
+	pcall(function()
+		CreateESP(p);
+	end);
+end));
+table.insert(Connections, Players.PlayerRemoving:Connect(function(p)
+	if ESPObjects[p] then
+		pcall(function()
+			ESPObjects[p]:HideAll();
+		end);
+		ESPObjects[p] = nil;
+	end
+end));
 local function GetClosestTarget()
-    local closest, shortestDist = nil, Settings.AimbotFOV
-    local screenCenter = Vector2.new(Camera.ViewportSize.X / 2, Camera.ViewportSize.Y / 2)
-    local localChar = LocalPlayer.Character
-    for _, player in ipairs(Players:GetPlayers()) do
-        if player == LocalPlayer then continue end
-        if Settings.TeamCheck and player.Team == LocalPlayer.Team then continue end
-        local isIgnored = false
-        for _, name in ipairs(Settings.IgnoreList) do if player.Name == name then isIgnored = true; break end end
-        if isIgnored then continue end
-        local char = player.Character
-        if not char then continue end
-        local part = char:FindFirstChild("Head") or char:FindFirstChild("HumanoidRootPart")
-        local hum = char:FindFirstChildOfClass("Humanoid")
-        if not part or not hum or hum.Health <= 0 then continue end
-        local predictedPos = part.Position + (part.AssemblyLinearVelocity * Settings.Prediction)
-        local screenPos, onScreen = Camera:WorldToViewportPoint(predictedPos)
-        if not onScreen then continue end
-        local dist = (Vector2.new(screenPos.X, screenPos.Y) - screenCenter).Magnitude
-        if dist < shortestDist then
-            if Settings.WallCheck and localChar and localChar:FindFirstChild("Head") then
-                local rayParams = RaycastParams.new()
-                rayParams.FilterDescendantsInstances = {localChar, char}
-                rayParams.FilterType = Enum.RaycastFilterType.Exclude
-                if workspace:Raycast(localChar.Head.Position, (part.Position - localChar.Head.Position), rayParams) then continue end
-            end
-            shortestDist = dist
-            closest = {part = part, predictedPos = predictedPos}
-        end
-    end
-    return closest
+	local closest, shortestDist = nil, Settings.AimbotFOV;
+	local screenCenter = Vector2.new(Camera.ViewportSize.X / 2, Camera.ViewportSize.Y / 2);
+	local localChar = LocalPlayer.Character;
+	for _, player in ipairs(Players:GetPlayers()) do
+		if (player == LocalPlayer) then
+			continue;
+		end
+		if (Settings.TeamCheck and (player.Team == LocalPlayer.Team)) then
+			continue;
+		end
+		local isIgnored = false;
+		for _, name in ipairs(Settings.IgnoreList) do
+			if (player.Name == name) then
+				isIgnored = true;
+				break;
+			end
+		end
+		if isIgnored then
+			continue;
+		end
+		local char = player.Character;
+		if not char then
+			continue;
+		end
+		local part = char:FindFirstChild(LUAOBFUSACTOR_DECRYPT_STR_0("\165\53\249\32", "\129\237\80\152\68\61")) or char:FindFirstChild(LUAOBFUSACTOR_DECRYPT_STR_0("\121\189\9\242\18\24\81\85\154\11\252\8\39\89\67\188", "\56\49\200\100\147\124\119"));
+		local hum = char:FindFirstChildOfClass(LUAOBFUSACTOR_DECRYPT_STR_0("\228\43\178\241\194\49\182\244", "\144\172\94\223"));
+		if (not part or not hum or (hum.Health <= 0)) then
+			continue;
+		end
+		local predictedPos = part.Position + (part.AssemblyLinearVelocity * Settings.Prediction);
+		local screenPos, onScreen = Camera:WorldToViewportPoint(predictedPos);
+		if not onScreen then
+			continue;
+		end
+		local dist = (Vector2.new(screenPos.X, screenPos.Y) - screenCenter).Magnitude;
+		if (dist < shortestDist) then
+			if (Settings.WallCheck and localChar and localChar:FindFirstChild(LUAOBFUSACTOR_DECRYPT_STR_0("\12\10\163\67", "\39\68\111\194"))) then
+				local rayParams = RaycastParams.new();
+				rayParams.FilterDescendantsInstances = {localChar,char};
+				rayParams.FilterType = Enum.RaycastFilterType.Exclude;
+				if workspace:Raycast(localChar.Head.Position, part.Position - localChar.Head.Position, rayParams) then
+					continue;
+				end
+			end
+			shortestDist = dist;
+			closest = {[LUAOBFUSACTOR_DECRYPT_STR_0("\198\167\245\211", "\215\182\198\135\167\25")]=part,[LUAOBFUSACTOR_DECRYPT_STR_0("\157\91\239\76\132\74\254\77\137\121\229\91", "\40\237\41\138")]=predictedPos};
+		end
+	end
+	return closest;
 end
-
--- ============================================================
--- Главный цикл
--- ============================================================
-local CurrentHue = 0
+local CurrentHue = 0;
 table.insert(Connections, RunService.RenderStepped:Connect(function(deltaTime)
-    if isUnloaded then return end
-
-    pcall(function()
-        if Settings.AlwaysDay then Lighting.ClockTime = 14 end
-        if Settings.SpeedhackEnabled then
-            local char = LocalPlayer.Character
-            if char then local hum = char:FindFirstChild("Humanoid"); if hum and hum.WalkSpeed ~= Settings.SpeedValue then hum.WalkSpeed = Settings.SpeedValue end end
-        end
-    end)
-
-    local screenCenter = Vector2.new(Camera.ViewportSize.X / 2, Camera.ViewportSize.Y / 2)
-    
-    pcall(function()
-        if Settings.AimbotEnabled and Settings.ShowFOVCircle then
-            FOVCircle.Radius = Settings.AimbotFOV
-            FOVCircle.Position = screenCenter; FOVCircle.Visible = true
-        else FOVCircle.Visible = false end
-    end)
-
-    pcall(function()
-        CrosshairSquare.Visible = Settings.CrosshairEnabled
-        if Settings.CrosshairEnabled then
-            local size = Settings.CrosshairSize
-            if Settings.SpinRGB then
-                CurrentHue = (CurrentHue + deltaTime * 0.2) % 1
-                CrosshairSquare.Color = Color3.fromHSV(CurrentHue, 1, 1)
-                spinAngle = (spinAngle + deltaTime * 180) % 360
-                CrosshairSquare.Rotation = spinAngle
-            else
-                CrosshairSquare.Color = Settings.CrosshairColor; CrosshairSquare.Rotation = 0
-            end
-            CrosshairSquare.Size = Vector2.new(size*2, size*2)
-            CrosshairSquare.Position = screenCenter - Vector2.new(size, size)
-        end
-    end)
-
-    pcall(function()
-        if Settings.AimbotEnabled then
-            local target = GetClosestTarget()
-            if target then
-                local currentCF = Camera.CFrame
-                Camera.CFrame = currentCF:Lerp(CFrame.new(currentCF.Position, target.predictedPos), Settings.AimbotSmoothness)
-            end
-        end
-    end)
-
-    pcall(function()
-        if not Settings.ESPEnabled and not Settings.XrayEnabled then
-            for _, obj in pairs(ESPObjects) do obj:HideAll() end
-        else
-            for player, obj in pairs(ESPObjects) do
-                if player == LocalPlayer then obj:HideAll(); continue end
-                local char = player.Character
-                if not char then obj:HideAll(); continue end
-                local root = char:FindFirstChild("HumanoidRootPart"); local head = char:FindFirstChild("Head"); local hum = char:FindFirstChildOfClass("Humanoid")
-                if not root or not head or not hum or hum.Health <= 0 then obj:HideAll(); continue end
-
-                if obj.Chams then
-                    if obj.Chams.Parent ~= char then obj.Chams.Parent = char end
-                    if Settings.XrayEnabled then obj.Chams.Enabled = true; obj.Chams.FillTransparency = 0.5; obj.Chams.OutlineTransparency = 1
-                    elseif Settings.Chams then obj.Chams.Enabled = true; obj.Chams.FillTransparency = 0.7; obj.Chams.OutlineTransparency = 0.5
-                    else obj.Chams.Enabled = false end
-                end
-
-                if Settings.ESPEnabled then
-                    local rootS, rootOn = Camera:WorldToViewportPoint(root.Position)
-                    local headS, headOn = Camera:WorldToViewportPoint(head.Position)
-                    if not (rootOn and headOn) then obj:HideAll(); continue end
-
-                    local h = math.abs(headS.Y - rootS.Y) + 24; local w = (math.abs(headS.Y - rootS.Y) * 0.6) + 12
-                    local bx = rootS.X - w/2; local by = headS.Y - 12
-                    
-                    obj.Box.Size = Vector2.new(w, h); obj.Box.Position = Vector2.new(bx, by); obj.Box.Visible = Settings.Box
-                    
-                    obj.Name.Text = player.Name
-                    obj.Name.Color = Color3.new(1,1,1)
-                    obj.Name.Position = Vector2.new(rootS.X, by - 16); obj.Name.Visible = Settings.Name
-
-                    local dist = LocalPlayer.Character and (root.Position - LocalPlayer.Character.HumanoidRootPart.Position).Magnitude or 0
-                    obj.Distance.Text = string.format("[%dm]", math.floor(dist/3)); obj.Distance.Position = Vector2.new(rootS.X, by + h + 2); obj.Distance.Visible = Settings.Distance
-
-                    local hp = math.clamp(hum.Health/hum.MaxHealth, 0, 1)
-                    obj.HealthBarBg.Size = Vector2.new(3, h); obj.HealthBarBg.Position = Vector2.new(bx - 5, by); obj.HealthBarBg.Visible = Settings.HP
-                    obj.HealthBarFill.Size = Vector2.new(3, h*hp); obj.HealthBarFill.Position = Vector2.new(bx - 5, by + (h - h*hp))
-                    obj.HealthBarFill.Color = Color3.fromRGB(255*(1-hp), 255*hp, 0); obj.HealthBarFill.Visible = Settings.HP
-
-                    obj.Tracer.From = Vector2.new(screenCenter.X, Camera.ViewportSize.Y); obj.Tracer.To = Vector2.new(rootS.X, rootS.Y); obj.Tracer.Visible = Settings.Tracers
-
-                    if Settings.Skeleton then
-                        local joints, connections
-                        if hum.RigType == Enum.HumanoidRigType.R15 then
-                            joints = {["Head"] = head, ["UpperTorso"] = char:FindFirstChild("UpperTorso"), ["LowerTorso"] = char:FindFirstChild("LowerTorso"), ["LeftUpperArm"] = char:FindFirstChild("LeftUpperArm"), ["LeftLowerArm"] = char:FindFirstChild("LeftLowerArm"), ["LeftHand"] = char:FindFirstChild("LeftHand"), ["RightUpperArm"] = char:FindFirstChild("RightUpperArm"), ["RightLowerArm"] = char:FindFirstChild("RightLowerArm"), ["RightHand"] = char:FindFirstChild("RightHand"), ["LeftUpperLeg"] = char:FindFirstChild("LeftUpperLeg"), ["LeftLowerLeg"] = char:FindFirstChild("LeftLowerLeg"), ["RightUpperLeg"] = char:FindFirstChild("RightUpperLeg"), ["RightLowerLeg"] = char:FindFirstChild("RightLowerLeg")}
-                            connections = {{"Head", "UpperTorso"}, {"UpperTorso", "LowerTorso"}, {"LowerTorso", "LeftUpperLeg"}, {"LeftUpperLeg", "LeftLowerLeg"}, {"LowerTorso", "RightUpperLeg"}, {"RightUpperLeg", "RightLowerLeg"}, {"UpperTorso", "LeftUpperArm"}, {"LeftUpperArm", "LeftLowerArm"}, {"LeftLowerArm", "LeftHand"}, {"UpperTorso", "RightUpperArm"}, {"RightUpperArm", "RightLowerArm"}, {"RightLowerArm", "RightHand"}}
-                        else
-                            joints = {["Head"] = head, ["Torso"] = char:FindFirstChild("Torso"), ["LeftLeg"] = char:FindFirstChild("Left Leg"), ["RightLeg"] = char:FindFirstChild("Right Leg"), ["LeftArm"] = char:FindFirstChild("Left Arm"), ["RightArm"] = char:FindFirstChild("Right Arm")}
-                            connections = {{"Head", "Torso"}, {"Torso", "LeftArm"}, {"Torso", "RightArm"}, {"Torso", "LeftLeg"}, {"Torso", "RightLeg"}}
-                        end
-
-                        for i, conn in ipairs(connections) do
-                            local jointA, jointB = joints[conn[1]], joints[conn[2]]
-                            if jointA and jointB then
-                                if not obj.SkeletonLines[i] then
-                                    obj.SkeletonLines[i] = Drawing.new("Line"); obj.SkeletonLines[i].Color = Color3.new(1,1,1); obj.SkeletonLines[i].Thickness = 1
-                                end
-                                local posA, onA = Camera:WorldToViewportPoint(jointA.Position)
-                                local posB, onB = Camera:WorldToViewportPoint(jointB.Position)
-                                if onA and onB then
-                                    obj.SkeletonLines[i].From = Vector2.new(posA.X, posA.Y); obj.SkeletonLines[i].To = Vector2.new(posB.X, posB.Y); obj.SkeletonLines[i].Visible = true
-                                else obj.SkeletonLines[i].Visible = false end
-                            end
-                        end
-                    else
-                        for _, line in pairs(obj.SkeletonLines) do if line then line.Visible = false end end
-                    end
-                end
-            end
-        end
-    end)
-end))
-
-Window:CreateTab("Unload", 4483362458):CreateButton({ Name = "Unload Script", Callback = function()
-    isUnloaded = true
-    for _, obj in pairs(ESPObjects) do obj:HideAll() end
-    for part, data in pairs(HitboxMemory) do 
-        if part and part.Parent then pcall(function() part.Size = data.Size; part.Transparency = data.Trans; part.CanCollide = data.Coll end) end
-    end
-    if FOVCircle then FOVCircle:Remove() end
-    if CrosshairSquare then CrosshairSquare:Remove() end
-    for _, conn in pairs(Connections) do if typeof(conn) == "RBXScriptConnection" then conn:Disconnect() end end
-    Window:Destroy()
-end })
-
-Rayfield:LoadConfiguration()
+	if isUnloaded then
+		return;
+	end
+	pcall(function()
+		if Settings.AlwaysDay then
+			Lighting.ClockTime = 14;
+		end
+		if Settings.SpeedhackEnabled then
+			local char = LocalPlayer.Character;
+			if char then
+				local hum = char:FindFirstChild(LUAOBFUSACTOR_DECRYPT_STR_0("\239\97\247\249\68\200\125\254", "\42\167\20\154\152"));
+				if (hum and (hum.WalkSpeed ~= Settings.SpeedValue)) then
+					hum.WalkSpeed = Settings.SpeedValue;
+				end
+			end
+		end
+	end);
+	local screenCenter = Vector2.new(Camera.ViewportSize.X / 2, Camera.ViewportSize.Y / 2);
+	pcall(function()
+		if (Settings.AimbotEnabled and Settings.ShowFOVCircle) then
+			FOVCircle.Radius = Settings.AimbotFOV;
+			FOVCircle.Position = screenCenter;
+			FOVCircle.Visible = true;
+		else
+			FOVCircle.Visible = false;
+		end
+	end);
+	pcall(function()
+		CrosshairSquare.Visible = Settings.CrosshairEnabled;
+		if Settings.CrosshairEnabled then
+			local size = Settings.CrosshairSize;
+			if Settings.SpinRGB then
+				CurrentHue = (CurrentHue + (deltaTime * 0.2)) % 1;
+				CrosshairSquare.Color = Color3.fromHSV(CurrentHue, 1, 1);
+				spinAngle = (spinAngle + (deltaTime * 180)) % 360;
+				CrosshairSquare.Rotation = spinAngle;
+			else
+				CrosshairSquare.Color = Settings.CrosshairColor;
+				CrosshairSquare.Rotation = 0;
+			end
+			CrosshairSquare.Size = Vector2.new(size * 2, size * 2);
+			CrosshairSquare.Position = screenCenter - Vector2.new(size, size);
+		end
+	end);
+	pcall(function()
+		if Settings.AimbotEnabled then
+			local target = GetClosestTarget();
+			if target then
+				local currentCF = Camera.CFrame;
+				Camera.CFrame = currentCF:Lerp(CFrame.new(currentCF.Position, target.predictedPos), Settings.AimbotSmoothness);
+			end
+		end
+	end);
+	pcall(function()
+		if (not Settings.ESPEnabled and not Settings.XrayEnabled) then
+			for _, obj in pairs(ESPObjects) do
+				obj:HideAll();
+			end
+		else
+			for player, obj in pairs(ESPObjects) do
+				if (player == LocalPlayer) then
+					obj:HideAll();
+					continue;
+				end
+				local char = player.Character;
+				if not char then
+					obj:HideAll();
+					continue;
+				end
+				local root = char:FindFirstChild(LUAOBFUSACTOR_DECRYPT_STR_0("\98\235\175\67\127\46\67\250\144\77\126\53\122\255\176\86", "\65\42\158\194\34\17"));
+				local head = char:FindFirstChild(LUAOBFUSACTOR_DECRYPT_STR_0("\50\34\83\8", "\142\122\71\50\108\77\141\123"));
+				local hum = char:FindFirstChildOfClass(LUAOBFUSACTOR_DECRYPT_STR_0("\61\183\242\25\53\26\171\251", "\91\117\194\159\120"));
+				if (not root or not head or not hum or (hum.Health <= 0)) then
+					obj:HideAll();
+					continue;
+				end
+				if obj.Chams then
+					if (obj.Chams.Parent ~= char) then
+						obj.Chams.Parent = char;
+					end
+					if Settings.XrayEnabled then
+						obj.Chams.Enabled = true;
+						obj.Chams.FillTransparency = 0.5;
+						obj.Chams.OutlineTransparency = 1;
+					elseif Settings.Chams then
+						obj.Chams.Enabled = true;
+						obj.Chams.FillTransparency = 0.7;
+						obj.Chams.OutlineTransparency = 0.5;
+					else
+						obj.Chams.Enabled = false;
+					end
+				end
+				if Settings.ESPEnabled then
+					local rootS, rootOn = Camera:WorldToViewportPoint(root.Position);
+					local headS, headOn = Camera:WorldToViewportPoint(head.Position);
+					if not (rootOn and headOn) then
+						obj:HideAll();
+						continue;
+					end
+					local h = math.abs(headS.Y - rootS.Y) + 24;
+					local w = (math.abs(headS.Y - rootS.Y) * 0.6) + 12;
+					local bx = rootS.X - (w / 2);
+					local by = headS.Y - 12;
+					obj.Box.Size = Vector2.new(w, h);
+					obj.Box.Position = Vector2.new(bx, by);
+					obj.Box.Visible = Settings.Box;
+					obj.Name.Text = player.Name;
+					obj.Name.Color = Color3.new(1, 1, 1);
+					obj.Name.Position = Vector2.new(rootS.X, by - 16);
+					obj.Name.Visible = Settings.Name;
+					local dist = (LocalPlayer.Character and (root.Position - LocalPlayer.Character.HumanoidRootPart.Position).Magnitude) or 0;
+					obj.Distance.Text = string.format(LUAOBFUSACTOR_DECRYPT_STR_0("\33\88\58\21\8", "\68\122\125\94\120\85\145"), math.floor(dist / 3));
+					obj.Distance.Position = Vector2.new(rootS.X, by + h + 2);
+					obj.Distance.Visible = Settings.Distance;
+					local hp = math.clamp(hum.Health / hum.MaxHealth, 0, 1);
+					obj.HealthBarBg.Size = Vector2.new(3, h);
+					obj.HealthBarBg.Position = Vector2.new(bx - 5, by);
+					obj.HealthBarBg.Visible = Settings.HP;
+					obj.HealthBarFill.Size = Vector2.new(3, h * hp);
+					obj.HealthBarFill.Position = Vector2.new(bx - 5, by + (h - (h * hp)));
+					obj.HealthBarFill.Color = Color3.fromRGB(255 * (1 - hp), 255 * hp, 0);
+					obj.HealthBarFill.Visible = Settings.HP;
+					obj.Tracer.From = Vector2.new(screenCenter.X, Camera.ViewportSize.Y);
+					obj.Tracer.To = Vector2.new(rootS.X, rootS.Y);
+					obj.Tracer.Visible = Settings.Tracers;
+					if Settings.Skeleton then
+						local joints, connections;
+						if (hum.RigType == Enum.HumanoidRigType.R15) then
+							joints = {[LUAOBFUSACTOR_DECRYPT_STR_0("\63\25\206\90", "\218\119\124\175\62\168\185")]=head,[LUAOBFUSACTOR_DECRYPT_STR_0("\144\224\88\193\183\196\71\214\182\255", "\164\197\144\40")]=char:FindFirstChild(LUAOBFUSACTOR_DECRYPT_STR_0("\182\224\186\142\207\130\140\226\185\132", "\214\227\144\202\235\189")),[LUAOBFUSACTOR_DECRYPT_STR_0("\193\170\144\126\2\135\92\46\254\170", "\92\141\197\231\27\112\211\51")]=char:FindFirstChild(LUAOBFUSACTOR_DECRYPT_STR_0("\202\240\157\166\195\210\240\152\176\222", "\177\134\159\234\195")),[LUAOBFUSACTOR_DECRYPT_STR_0("\145\238\57\180\252\173\251\58\178\232\175\230", "\169\221\139\95\192")]=char:FindFirstChild(LUAOBFUSACTOR_DECRYPT_STR_0("\242\142\121\43\23\54\206\142\109\30\48\43", "\70\190\235\31\95\66")),[LUAOBFUSACTOR_DECRYPT_STR_0("\150\231\28\242\201\181\245\31\244\196\168\239", "\133\218\130\122\134")]=char:FindFirstChild(LUAOBFUSACTOR_DECRYPT_STR_0("\16\250\229\208\240\172\47\57\237\194\214\209", "\88\92\159\131\164\188\195")),[LUAOBFUSACTOR_DECRYPT_STR_0("\172\43\185\95\255\234\211\132", "\189\224\78\223\43\183\139")]=char:FindFirstChild(LUAOBFUSACTOR_DECRYPT_STR_0("\2\249\140\2\233\47\242\142", "\161\78\156\234\118")),[LUAOBFUSACTOR_DECRYPT_STR_0("\149\190\206\212\179\130\217\204\162\165\232\206\170", "\188\199\215\169")]=char:FindFirstChild(LUAOBFUSACTOR_DECRYPT_STR_0("\206\0\88\115\252\201\25\79\126\250\221\27\82", "\136\156\105\63\27")),[LUAOBFUSACTOR_DECRYPT_STR_0("\41\133\126\60\15\160\118\35\30\158\88\38\22", "\84\123\236\25")]=char:FindFirstChild(LUAOBFUSACTOR_DECRYPT_STR_0("\194\130\173\31\184\153\255\156\175\5\141\167\253", "\213\144\235\202\119\204")),[LUAOBFUSACTOR_DECRYPT_STR_0("\17\17\217\34\60\11\76\45\28", "\45\67\120\190\74\72\67")]=char:FindFirstChild(LUAOBFUSACTOR_DECRYPT_STR_0("\18\43\234\173\237\160\239\231\36", "\137\64\66\141\197\153\232\142")),[LUAOBFUSACTOR_DECRYPT_STR_0("\47\213\36\178\189\19\192\39\180\164\6\215", "\232\99\176\66\198")]=char:FindFirstChild(LUAOBFUSACTOR_DECRYPT_STR_0("\192\36\46\18\78\157\233\41\254\13\45\1", "\76\140\65\72\102\27\237\153")),[LUAOBFUSACTOR_DECRYPT_STR_0("\102\223\16\198\251\14\169\79\200\58\215\208", "\222\42\186\118\178\183\97")]=char:FindFirstChild(LUAOBFUSACTOR_DECRYPT_STR_0("\113\233\66\158\113\227\83\143\79\192\65\141", "\234\61\140\36")),[LUAOBFUSACTOR_DECRYPT_STR_0("\19\212\189\122\27\20\205\170\119\29\13\216\189", "\111\65\189\218\18")]=char:FindFirstChild(LUAOBFUSACTOR_DECRYPT_STR_0("\113\66\28\61\31\105\191\83\78\9\25\14\91", "\207\35\43\123\85\107\60")),[LUAOBFUSACTOR_DECRYPT_STR_0("\66\163\167\226\109\92\165\183\239\107\92\175\167", "\25\16\202\192\138")]=char:FindFirstChild(LUAOBFUSACTOR_DECRYPT_STR_0("\207\194\170\234\189\216\242\220\168\240\133\241\250", "\148\157\171\205\130\201"))};
+							connections = {{LUAOBFUSACTOR_DECRYPT_STR_0("\11\209\117\45", "\150\67\180\20\73\177"),LUAOBFUSACTOR_DECRYPT_STR_0("\184\8\10\72\159\44\21\95\158\23", "\45\237\120\122")},{LUAOBFUSACTOR_DECRYPT_STR_0("\226\248\178\41\197\220\173\62\196\231", "\76\183\136\194"),LUAOBFUSACTOR_DECRYPT_STR_0("\86\233\242\61\66\123\27\104\245\234", "\116\26\134\133\88\48\47")},{LUAOBFUSACTOR_DECRYPT_STR_0("\50\206\183\225\175\70\17\211\179\235", "\18\126\161\192\132\221"),LUAOBFUSACTOR_DECRYPT_STR_0("\115\45\168\16\99\79\56\171\22\122\90\47", "\54\63\72\206\100")},{LUAOBFUSACTOR_DECRYPT_STR_0("\228\92\67\110\208\107\216\92\87\86\224\124", "\27\168\57\37\26\133"),LUAOBFUSACTOR_DECRYPT_STR_0("\1\175\122\188\251\34\189\121\186\251\40\173", "\183\77\202\28\200")},{LUAOBFUSACTOR_DECRYPT_STR_0("\59\60\158\13\5\7\134\26\4\60", "\104\119\83\233"),LUAOBFUSACTOR_DECRYPT_STR_0("\199\241\32\42\87\192\232\55\39\81\217\253\32", "\35\149\152\71\66")},{LUAOBFUSACTOR_DECRYPT_STR_0("\43\225\69\184\46\44\248\82\181\40\53\237\69", "\90\121\136\34\208"),LUAOBFUSACTOR_DECRYPT_STR_0("\245\7\82\22\211\34\90\9\194\28\121\27\192", "\126\167\110\53")},{LUAOBFUSACTOR_DECRYPT_STR_0("\8\0\62\253\206\11\50\2\61\247", "\95\93\112\78\152\188"),LUAOBFUSACTOR_DECRYPT_STR_0("\237\240\131\1\209\174\194\196\231\164\7\233", "\178\161\149\229\117\132\222")},{LUAOBFUSACTOR_DECRYPT_STR_0("\164\222\219\184\148\6\182\38\154\250\207\161", "\67\232\187\189\204\193\118\198"),LUAOBFUSACTOR_DECRYPT_STR_0("\167\43\179\52\23\13\248\142\60\148\50\54", "\143\235\78\213\64\91\98")},{LUAOBFUSACTOR_DECRYPT_STR_0("\161\77\130\253\92\185\154\77\150\200\98\187", "\214\237\40\228\137\16"),LUAOBFUSACTOR_DECRYPT_STR_0("\169\230\233\205\43\167\139\231", "\198\229\131\143\185\99")},{LUAOBFUSACTOR_DECRYPT_STR_0("\100\156\184\118\67\184\167\97\66\131", "\19\49\236\200"),LUAOBFUSACTOR_DECRYPT_STR_0("\204\62\241\191\240\143\238\39\243\165\197\168\243", "\218\158\87\150\215\132")},{LUAOBFUSACTOR_DECRYPT_STR_0("\201\23\222\234\34\23\221\235\27\203\195\36\47", "\173\155\126\185\130\86\66"),LUAOBFUSACTOR_DECRYPT_STR_0("\215\175\189\207\156\192\234\177\191\213\169\254\232", "\140\133\198\218\167\232")},{LUAOBFUSACTOR_DECRYPT_STR_0("\135\39\179\117\144\153\33\163\120\150\148\60\185", "\228\213\78\212\29"),LUAOBFUSACTOR_DECRYPT_STR_0("\181\69\177\13\255\175\77\184\1", "\139\231\44\214\101")}};
+						else
+							joints = {[LUAOBFUSACTOR_DECRYPT_STR_0("\241\234\7\90", "\118\185\143\102\62\112\209\81")]=head,[LUAOBFUSACTOR_DECRYPT_STR_0("\104\127\59\245\170", "\88\60\16\73\134\197\117\124")]=char:FindFirstChild(LUAOBFUSACTOR_DECRYPT_STR_0("\100\229\234\219\78", "\33\48\138\152\168")),[LUAOBFUSACTOR_DECRYPT_STR_0("\94\19\54\69\237\50\117", "\87\18\118\80\49\161")]=char:FindFirstChild(LUAOBFUSACTOR_DECRYPT_STR_0("\96\27\220\180\240\96\27\221", "\208\44\126\186\192")),[LUAOBFUSACTOR_DECRYPT_STR_0("\197\19\163\206\0\208\204\73", "\46\151\122\196\166\116\156\169")]=char:FindFirstChild(LUAOBFUSACTOR_DECRYPT_STR_0("\215\228\65\18\239\165\193\67\29", "\155\133\141\38\122")),[LUAOBFUSACTOR_DECRYPT_STR_0("\9\47\170\85\110\109\168", "\197\69\74\204\33\47\31")]=char:FindFirstChild(LUAOBFUSACTOR_DECRYPT_STR_0("\220\74\92\147\176\110\72\138", "\231\144\47\58")),[LUAOBFUSACTOR_DECRYPT_STR_0("\128\209\221\125\12\28\221\52", "\89\210\184\186\21\120\93\175")]=char:FindFirstChild(LUAOBFUSACTOR_DECRYPT_STR_0("\131\90\123\221\109\122\144\65\113", "\90\209\51\28\181\25"))};
+							connections = {{LUAOBFUSACTOR_DECRYPT_STR_0("\248\126\86\234", "\223\176\27\55\142"),LUAOBFUSACTOR_DECRYPT_STR_0("\16\180\220\166\43", "\213\68\219\174")},{LUAOBFUSACTOR_DECRYPT_STR_0("\63\239\49\244\37", "\31\107\128\67\135\74\165\95"),LUAOBFUSACTOR_DECRYPT_STR_0("\244\237\250\89\96\163\213", "\209\184\136\156\45\33")},{LUAOBFUSACTOR_DECRYPT_STR_0("\51\199\103\27\183", "\216\103\168\21\104"),LUAOBFUSACTOR_DECRYPT_STR_0("\74\164\68\172\108\140\81\169", "\196\24\205\35")},{LUAOBFUSACTOR_DECRYPT_STR_0("\26\132\241\21\33", "\102\78\235\131"),LUAOBFUSACTOR_DECRYPT_STR_0("\214\43\50\80\107\60\176", "\84\154\78\84\36\39\89\215")},{LUAOBFUSACTOR_DECRYPT_STR_0("\201\238\68\75\10", "\101\157\129\54\56"),LUAOBFUSACTOR_DECRYPT_STR_0("\47\160\141\163\55\85\24\174", "\25\125\201\234\203\67")}};
+						end
+						for i, conn in ipairs(connections) do
+							local jointA, jointB = joints[conn[1]], joints[conn[2]];
+							if (jointA and jointB) then
+								if not obj.SkeletonLines[i] then
+									obj.SkeletonLines[i] = Drawing.new(LUAOBFUSACTOR_DECRYPT_STR_0("\85\253\22\6", "\115\25\148\120\99\116\71"));
+									obj.SkeletonLines[i].Color = Color3.new(1, 1, 1);
+									obj.SkeletonLines[i].Thickness = 1;
+								end
+								local posA, onA = Camera:WorldToViewportPoint(jointA.Position);
+								local posB, onB = Camera:WorldToViewportPoint(jointB.Position);
+								if (onA and onB) then
+									obj.SkeletonLines[i].From = Vector2.new(posA.X, posA.Y);
+									obj.SkeletonLines[i].To = Vector2.new(posB.X, posB.Y);
+									obj.SkeletonLines[i].Visible = true;
+								else
+									obj.SkeletonLines[i].Visible = false;
+								end
+							end
+						end
+					else
+						for _, line in pairs(obj.SkeletonLines) do
+							if line then
+								line.Visible = false;
+							end
+						end
+					end
+				end
+			end
+		end
+	end);
+end));
+Window:CreateTab(LUAOBFUSACTOR_DECRYPT_STR_0("\57\51\181\43\64\8", "\33\108\93\217\68"), 4483362458):CreateButton({[LUAOBFUSACTOR_DECRYPT_STR_0("\245\74\172\168", "\205\187\43\193")]=LUAOBFUSACTOR_DECRYPT_STR_0("\203\124\9\208\255\118\69\236\253\96\12\207\234", "\191\158\18\101"),[LUAOBFUSACTOR_DECRYPT_STR_0("\230\194\139\187\173\196\192\140", "\207\165\163\231\215")]=function()
+	isUnloaded = true;
+	for _, obj in pairs(ESPObjects) do
+		obj:HideAll();
+	end
+	for part, data in pairs(HitboxMemory) do
+		if (part and part.Parent) then
+			pcall(function()
+				part.Size = data.Size;
+				part.Transparency = data.Trans;
+				part.CanCollide = data.Coll;
+			end);
+		end
+	end
+	if FOVCircle then
+		FOVCircle:Remove();
+	end
+	if CrosshairSquare then
+		CrosshairSquare:Remove();
+	end
+	for _, conn in pairs(Connections) do
+		if (typeof(conn) == LUAOBFUSACTOR_DECRYPT_STR_0("\244\219\193\101\39\98\207\233\237\117\43\126\200\252\250\66\45\127\200", "\16\166\153\153\54\68")) then
+			conn:Disconnect();
+		end
+	end
+	Window:Destroy();
+end});
+Rayfield:LoadConfiguration();
