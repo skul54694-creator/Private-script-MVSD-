@@ -306,3 +306,4 @@ OpenBtn.TextSize = 20;
 OpenBtn.Parent = ScreenGui;
 OpenBtn.MouseButton1Click:Connect(function()
 	MainFrame.Visible = not MainFrame.Visible;
+end)
